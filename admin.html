@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/index.css">
+    <title>Admin Dashboard | Agri Connect</title>
+    
+</head>
+<body class="admin-body">
+
+    <!-- ADMIN HEADER -->
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;">
+            </a>
+        </div>
+        <div style="color: #889d8b; font-weight: 600; letter-spacing: 1px; font-size: 0.9rem;">ADMINISTRATION</div>
+        <a href="index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+    </header>
+
+    <div class="admin-layout">
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active">📊 Overview</a></li>
+                <li><a href="#">✅ Farmer verification</a></li>
+                <li><a href="#">📦 Listings</a></li>
+                <li><a href="#">📄 Orders</a></li>
+                <li><a href="#">⚖️ Disputes</a></li>
+                <li><a href="#">📈 Reports</a></li>
+                <li><a href="#">⚙️ Settings</a></li>
+            </ul>
+
+            <div class="sidebar-footer-card">
+                <h4>🛡️ Keep this a marketplace.</h4>
+                <p>Keep every transaction safe, fair and local. M'kay?</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-content">
+            
+            <div class="admin-header">
+                <div>
+                    <p style="font-size: 0.8rem; letter-spacing: 1px; font-weight: bold; color: #888; margin-bottom: 5px;">ADMIN / OPERATIONS OVERVIEW</p>
+                    <h1>Keep the marketplace growing.</h1>
+                    <p>Verification || Listings || Orders || Buyer Protection</p>
+                </div>
+                
+                <div class="export-btn" data-tooltip="Let's go!">
+                    <div class="export-button-wrapper">
+                        <div class="export-text">⬇ Export report</div>
+                            <span class="export-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"></path></svg>
+                            </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- METRICS -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p class="metric-title">Farmers awaiting review</p>
+                    <h2 class="metric-value">12</h2>
+                    <p class="metric-sub">3 submitted today</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Active listings</p>
+                    <h2 class="metric-value">128</h2>
+                    <p class="metric-sub">96 crops · 32 livestock</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Orders this month</p>
+                    <h2 class="metric-value">246</h2>
+                    <p class="metric-sub">J$1.82M total order value</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Open disputes</p>
+                    <h2 class="metric-value">4</h2>
+                    <p class="metric-sub">1 requires action today</p>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="tabs-row">
+                <div class="tab-buttons">
+                    <button class="tab-btn active">Action needed</button>
+                    <button class="tab-btn">All activity</button>
+                </div>
+                <span style="font-size: 0.8rem; color: #888;">Last updated 10:42 AM · 6 Oct 2026</span>
+            </div>
+
+            <!-- FARMER VERIFICATION TABLE -->
+            <div class="data-section">
+                <div class="section-header">
+                    <h3>Farmer verification queue <span style="background:#FFEBEE; color:#C62828; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; vertical-align: middle;">12 pending</span></h3>
+                    <a href="#">View all applications &rarr;</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>FARMER / FARM</th>
+                            <th>PARISH</th>
+                            <th>DOCUMENTS</th>
+                            <th>SUBMITTED</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nadine Campbell</strong><br><span style="color:#888; font-size:0.8rem;">Mountain View Produce</span></td>
+                            <td>St. Mary</td>
+                            <td>ID · RADA · Address</td>
+                            <td>6 Oct 2026</td>
+                            <td><span class="badge ready">Ready for review</span></td>
+                            <td><a href="#" class="action-link">Review &rarr;</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Owen Blake</strong><br><span style="color:#888; font-size:0.8rem;">Cedar Hill Livestock</span></td>
+                            <td>St. Elizabeth</td>
+                            <td>Updated veterinary ID</td>
+                            <td>5 Oct 2026</td>
+                            <td><span class="badge review">Renewal review</span></td>
+                            <td><a href="#" class="action-link">Review &rarr;</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rosa Bennett</strong><br><span style="color:#888; font-size:0.8rem;">Blue Mountain Growers</span></td>
+                            <td>Portland</td>
+                            <td>Missing farm address</td>
+                            <td>4 Oct 2026</td>
+                            <td><span class="badge missing">More info needed</span></td>
+                            <td><a href="#" class="action-link">Request info &rarr;</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- BOTTOM GRID (Listings & Disputes) -->
+            <div class="bottom-grid">
+                <!-- Listings Moderation -->
+                <div class="data-section">
+                    <div class="section-header">
+                        <h3>Listing moderation</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>LISTING / FARM</th>
+                                <th>FLAG</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Boer goat · young buck</strong><br><span style="color:#888; font-size:0.8rem;">Cedar Hill Livestock</span></td>
+                                <td>Health record updated</td>
+                                <td><a href="#" class="action-link">Review &rarr;</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Green plantain</strong><br><span style="color:#888; font-size:0.8rem;">Riverbend Organics</span></td>
+                                <td>New farmer listing</td>
+                                <td><a href="#" class="action-link">Approve &rarr;</a></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Free-range laying hens</strong><br><span style="color:#888; font-size:0.8rem;">Sunrise Poultry</span></td>
+                                <td>Quantity mismatch</td>
+                                <td><a href="#" class="action-link">Review &rarr;</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Disputes -->
+                <div class="data-section">
+                    <div class="section-header">
+                        <h3>Disputes requiring action</h3>
+                    </div>
+                    <div class="dispute-card">
+                        <h4>D-008 · Order AC-1036 <span class="badge due">Due today</span></h4>
+                        <p>Buyer reports bruised plantains on delivery.<br>Tasha Morgan ⇄ Riverbend Organics<br>J$3,500 order · Evidence received</p>
+                        <div class="dispute-actions">
+                            <button class="btn-primary">Review evidence</button>
+                            <button class="btn-secondary">Contact parties</button>
+                        </div>
+                    </div>
+                    <a href="#" class="action-link">View all 4 open disputes &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ORDERS MONITORING -->
+            <div class="data-section">
+                <div class="section-header">
+                    <h3>Order monitoring</h3>
+                    <a href="#">Manage orders &rarr;</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ORDER</th>
+                            <th>BUYER / FARM</th>
+                            <th>TOTAL</th>
+                            <th>PAYMENT</th>
+                            <th>FULFILMENT</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>AC-1048</strong></td>
+                            <td>Daniel Brown · Green Valley Farm</td>
+                            <td>J$5,050</td>
+                            <td>Payment secured</td>
+                            <td>Needs confirmation</td>
+                            <td><a href="#" class="action-link">View &rarr;</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AC-1047</strong></td>
+                            <td>Alicia Reid · Green Valley Farm</td>
+                            <td>J$5,000</td>
+                            <td>Payment secured</td>
+                            <td>Ready for pickup</td>
+                            <td><a href="#" class="action-link">View &rarr;</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AC-1042</strong></td>
+                            <td>Devon Clarke · Green Valley Farm</td>
+                            <td>J$4,300</td>
+                            <td>Paid out</td>
+                            <td>Delivered</td>
+                            <td><a href="#" class="action-link">View &rarr;</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <p style="font-size: 0.8rem; color: #888; margin-top: 20px;">ℹ️ All approvals, listing changes and dispute resolutions are recorded in the activity log.</p>
+
+        </main>
+    </div>
+
+</body>
+</html>
