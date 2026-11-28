@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css">
+    <title>Settings | Agri Connect</title>
+</head>
+<body class="admin-body">
+
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;"></a>
+        </div>
+        <div class="title">ADMINISTRATION</div>
+        <a href="../index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li><a href="../admin-pages/admin.html">📊 Overview</a></li>
+                <li><a href="../admin-pages/admin-farmer-verification.html">✅ Farmer verification</a></li>
+                <li><a href="../admin-pages/admin-listings.html">📦 Listings</a></li>
+                <li><a href="../admin-pages/admin-orders.html">📄 Orders</a></li>
+                <li><a href="../admin-pages/admin-disputes.html">⚖️ Disputes</a></li>
+                <li><a href="../admin-pages/admin-reports.html">📈 Reports</a></li>
+                <li><a href="../admin-pages/admin-settings.html" class="active">⚙️ Settings</a></li>
+            </ul>
+            <div class="sidebar-footer-card">
+                <h4>🛡️ A trusted marketplace</h4>
+                <p>Keep every transaction safe, fair and local.</p>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <div>
+                    <p class="header-subtitle">ADMIN / SETTINGS</p>
+                    <h1>Set the standards for your marketplace.</h1>
+                    <p class="header-desc">Manage platform-wide preferences, operational rules and administrator access.</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p class="metric-title">Environment</p>
+                    <h2 class="metric-value">Production</h2>
+                    <p class="metric-sub">Agri Connect marketplace</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Base currency</p>
+                    <h2 class="metric-value">JMD</h2>
+                    <p class="metric-sub">Checkout in Jamaican dollars</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Access</p>
+                    <h2 class="metric-value">Administrator</h2>
+                    <p class="metric-sub">Platform-wide permissions</p>
+                </div>
+            </div>
+
+            <div class="tabs-row">
+                <button class="tab-btn active">General</button>
+                <button class="tab-btn">Verification & safety</button>
+                <button class="tab-btn">Payments</button>
+                <button class="tab-btn">Team access</button>
+            </div>
+
+            <div class="settings-grid">
+                <!-- Left Column: Platform Info -->
+                <div class="settings-panel">
+                    <h3>Platform information</h3>
+                    <div class="setting-item">
+                        <label>Marketplace name</label>
+                        <input type="text" value="Agri Connect">
+                    </div>
+                    <div class="setting-item">
+                        <label>Default language</label>
+                        <select><option>English</option></select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Timezone</label>
+                        <select><option>America/Jamaica · UTC-05:00</option></select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Base currency</label>
+                        <input type="text" value="JMD · Jamaican dollar" readonly style="background:#eee;">
+                    </div>
+                    <p class="panel-note">All listings and checkout payments use JMD. Display conversions are for reference only.</p>
+                </div>
+
+                <!-- Right Column: Safety & Toggles -->
+                <div class="panel-box mint">
+                    <h3>Verification & marketplace safety</h3>
+                    
+                    <div class="toggle-row">
+                        <div class="toggle-text">
+                            <h4>Require farmer verification</h4>
+                            <p>ID, RADA registration and farm address are required before publishing.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-text">
+                            <h4>Review listing changes</h4>
+                            <p>Hold new submissions and flagged updates for administrator review.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-text">
+                            <h4>Notify the operations team</h4>
+                            <p>Send alerts for new applications and time-sensitive disputes.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <h3 style="margin-top:30px; font-size:1.1rem;">Availability</h3>
+                    <div class="toggle-row">
+                        <div class="toggle-text">
+                            <h4>Maintenance mode</h4>
+                            <p>Temporarily pause new orders. Existing orders stay visible.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="panel-note" style="margin-top:0;">Changes to safety rules affect every farmer and buyer.</p>
+                </div>
+            </div>
+
+            <!-- Admin Access Table -->
+            <div class="data-section" style="margin-top:25px;">
+                <div class="section-header"><h3>Administrator access</h3></div>
+                <table class="admin-access-table">
+                    <thead>
+                        <tr><th>ROLE</th><th>PERMISSIONS</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Administrator</strong></td><td>Platform settings, team access and all operations</td></tr>
+                        <tr><td><strong>Operations reviewer</strong></td><td>Farmer verification, listing moderation and order monitoring</td></tr>
+                        <tr><td><strong>Support reviewer</strong></td><td>Dispute review and customer support</td></tr>
+                    </tbody>
+                </table>
+                <a href="#" class="action-link" style="display:block; margin-top:15px;">Manage team permissions &rarr;</a>
+            </div>
+
+            <div class="panel-box mint" style="display:flex; justify-content:space-between; align-items:center;">
+                <p style="margin:0; font-size:0.85rem; color:#555;">Changes are recorded in the activity log.</p>
+                <div class="panel-actions" style="margin:0;">
+                    <button class="btn-secondary">Cancel</button>
+                    <button class="btn-primary">Save platform settings</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust.</p>
+        <div>
+            <a href="#">Help centre</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="../converter.html">JMD J$</a>
+        </div>
+    </footer>
+</body>
+</html>

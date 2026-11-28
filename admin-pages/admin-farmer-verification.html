@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css">
+    <title>Farmer Verification | Agri Connect</title>
+</head>
+<body class="admin-body">
+
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;"></a>
+        </div>
+        <div class="title">ADMINISTRATION</div>
+        <a href="../index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li><a href="../admin-pages/admin.html" >📊 Overview</a></li>
+                <li><a href="../admin-pages/admin-farmer-verification.html" class="active">✅ Farmer verification</a></li>
+                <li><a href="../admin-pages/admin-listings.html">📦 Listings</a></li>
+                <li><a href="../admin-pages/admin-orders.html">📄 Orders</a></li>
+                <li><a href="../admin-pages/admin-disputes.html">⚖️ Disputes</a></li>
+                <li><a href="../admin-pages/admin-reports.html">📈 Reports</a></li>
+                <li><a href="../admin-pages/admin-settings.html">⚙️ Settings</a></li>
+            </ul>
+            <div class="sidebar-footer-card">
+                <h4>🛡️ A trusted marketplace</h4>
+                <p>Keep every transaction safe, fair and local.</p>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <div>
+                    <p class="header-subtitle">ADMIN / FARMER VERIFICATION</p>
+                    <h1>Give trusted farmers a place to grow.</h1>
+                    <p class="header-desc">Review identities, farm details and documents before approving access.</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p class="metric-title">Awaiting review</p>
+                    <h2 class="metric-value">12</h2>
+                    <p class="metric-sub">3 submitted today</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Ready for review</p>
+                    <h2 class="metric-value">8</h2>
+                    <p class="metric-sub">Documents complete</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">More information needed</p>
+                    <h2 class="metric-value">4</h2>
+                    <p class="metric-sub">Waiting on farmers</p>
+                </div>
+            </div>
+
+            <div class="tabs-row">
+                <button class="tab-btn active">Pending (12)</button>
+                <button class="tab-btn">Verified</button>
+                <button class="tab-btn">Declined</button>
+            </div>
+
+            <div class="search-row">
+                <input type="text" placeholder="Search farmer, farm or application ID...">
+                <select>
+                    <option>All parishes</option>
+                    <option>Manchester</option>
+                    <option>St. Elizabeth</option>
+                </select>
+            </div>
+
+            <div class="data-section">
+                <div class="section-header">
+                    <h3>Farmer applications</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>FARMER / FARM</th>
+                            <th>PARISH</th>
+                            <th>DOCUMENTS</th>
+                            <th>SUBMITTED</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="selected-row">
+                            <td><strong>Nadine Campbell</strong><br><span class="subtext">Mountain View Produce</span></td>
+                            <td>St. Mary</td>
+                            <td>ID · RADA · Address</td>
+                            <td>6 Oct 2026</td>
+                            <td><span class="badge ready">Ready for review</span></td>
+                            <td>Selected</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Owen Blake</strong><br><span class="subtext">Cedar Hill Livestock</span></td>
+                            <td>St. Elizabeth</td>
+                            <td>Updated veterinary ID</td>
+                            <td>5 Oct 2026</td>
+                            <td><span class="badge review">Renewal review</span></td>
+                            <td><a href="#" class="action-link">Review &rarr;</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rosa Bennett</strong><br><span class="subtext">Blue Mountain Growers</span></td>
+                            <td>Portland</td>
+                            <td>Missing farm address</td>
+                            <td>4 Oct 2026</td>
+                            <td><span class="badge missing">More info needed</span></td>
+                            <td><a href="#" class="action-link">Review &rarr;</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bottom-panel-grid">
+                <div class="panel-box peach">
+                    <p class="panel-subtitle">APPLICATION AC-F012</p>
+                    <h3>Nadine Campbell</h3>
+                    <p><strong>Mountain View Produce · St. Mary</strong></p>
+                    
+                    <div class="panel-details-list">
+                        <p><strong>APPLICATION TYPE</strong><br>New farmer registration</p>
+                        <p><strong>PRODUCE</strong><br>Crops · Vegetables and ground provisions</p>
+                        <p><strong>SUBMITTED</strong><br>6 Oct 2026 · Ready for review</p>
+                    </div>
+                    <p class="panel-note">Approval allows this farmer to publish listings and receive marketplace orders.</p>
+                </div>
+
+                <div class="panel-box mint">
+                    <h3>Review verification documents</h3>
+                    
+                    <div class="doc-item">
+                        <span><strong>Government-issued ID</strong></span>
+                        <a href="#" class="action-link">Received · Open document &rarr;</a>
+                    </div>
+                    <div class="doc-item">
+                        <span><strong>Farm registration / RADA</strong></span>
+                        <a href="#" class="action-link">Received · Open document &rarr;</a>
+                    </div>
+                    <div class="doc-item">
+                        <span><strong>Proof of farm address</strong></span>
+                        <a href="#" class="action-link">Received · Open document &rarr;</a>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Review note</label>
+                        <input type="text" placeholder="Add an internal note before making a decision...">
+                    </div>
+
+                    <div class="panel-actions">
+                        <button class="btn-primary">Approve farmer</button>
+                        <button class="btn-secondary">Request more info</button>
+                    </div>
+                    <a href="#" class="danger-link">Decline application &rarr;</a>
+                </div>
+            </div>
+            <p class="footer-note">ℹ️ Documents are private. Every verification decision is recorded in the activity log.</p>
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust.</p>
+        <div>
+            <a href="#">Help centre</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="../converter.html">JMD J$</a>
+        </div>
+    </footer>
+</body>
+</html>

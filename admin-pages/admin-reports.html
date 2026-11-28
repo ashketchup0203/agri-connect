@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css">
+    <title>Reports | Agri Connect</title>
+</head>
+<body class="admin-body">
+
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;"></a>
+        </div>
+        <div class="title">ADMINISTRATION</div>
+        <a href="../index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li><a href="../admin-pages/admin.html">📊 Overview</a></li>
+                <li><a href="../admin-pages/admin-farmer-verification.html">✅ Farmer verification</a></li>
+                <li><a href="../admin-pages/admin-listings.html">📦 Listings</a></li>
+                <li><a href="../admin-pages/admin-orders.html">📄 Orders</a></li>
+                <li><a href="../admin-pages/admin-disputes.html">⚖️ Disputes</a></li>
+                <li><a href="../admin-pages/admin-reports.html" class="active">📈 Reports</a></li>
+                <li><a href="../admin-pages/admin-settings.html">⚙️ Settings</a></li>
+            </ul>
+            <div class="sidebar-footer-card">
+                <h4>🛡️ A trusted marketplace</h4>
+                <p>Keep every transaction safe, fair and local.</p>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <div>
+                    <p class="header-subtitle">ADMIN / REPORTS</p>
+                    <h1>See how the marketplace is growing.</h1>
+                    <p class="header-desc">Track order value, demand and marketplace health in one place.</p>
+                </div>
+                <div class="export-btn" data-tooltip="Download CSV">
+                    <div class="export-button-wrapper">
+                        <div class="export-text">⬇ Export report</div>
+                        <span class="export-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="2em" height="2em" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"></path></svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p class="metric-title">Total order value</p>
+                    <h2 class="metric-value">J$1.82M</h2>
+                    <p class="metric-sub">1–6 Oct 2026</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Orders placed</p>
+                    <h2 class="metric-value">246</h2>
+                    <p class="metric-sub">Average order: J$7,398</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Active listings</p>
+                    <h2 class="metric-value">128</h2>
+                    <p class="metric-sub">Across crops and livestock</p>
+                </div>
+            </div>
+
+            <div class="tabs-row">
+                <button class="tab-btn active">Overview</button>
+                <button class="tab-btn">Orders</button>
+                <button class="tab-btn">Farmers</button>
+                <button class="tab-btn">Listings</button>
+            </div>
+
+            <div class="search-row">
+                <input type="text" placeholder="Reporting period: 1–6 Oct 2026" readonly>
+                <button class="btn-primary" style="padding: 12px 25px;">Export report ⬇</button>
+            </div>
+
+            <div class="reports-grid">
+                <!-- Left Column: Chart & Parishes -->
+                <div class="reports-left-col">
+                    <div class="panel-box peach" style="margin-bottom: 25px;">
+                        <h3>Total order value</h3>
+                        <p class="panel-note" style="margin-bottom:20px;">J$1,820,000 across 246 orders · 1–6 Oct 2026</p>
+                        
+                        <div class="bar-chart-container">
+                            <div class="bar-col"><div class="bar" style="height: 50%;"></div><p class="bar-val">J$210k</p><p class="bar-label">1 Oct</p></div>
+                            <div class="bar-col"><div class="bar" style="height: 65%;"></div><p class="bar-val">J$270k</p><p class="bar-label">2 Oct</p></div>
+                            <div class="bar-col"><div class="bar" style="height: 80%;"></div><p class="bar-val">J$310k</p><p class="bar-label">3 Oct</p></div>
+                            <div class="bar-col"><div class="bar" style="height: 70%;"></div><p class="bar-val">J$290k</p><p class="bar-label">4 Oct</p></div>
+                            <div class="bar-col"><div class="bar" style="height: 85%;"></div><p class="bar-val">J$340k</p><p class="bar-label">5 Oct</p></div>
+                            <div class="bar-col"><div class="bar" style="height: 100%;"></div><p class="bar-val">J$400k</p><p class="bar-label">6 Oct</p></div>
+                        </div>
+                        <p class="footer-note" style="margin-top:15px;">Daily values in JMD. Order value includes delivery charges.</p>
+                    </div>
+
+                    <div class="data-section">
+                        <div class="section-header"><h3>Orders by parish</h3></div>
+                        <table>
+                            <thead><tr><th>PARISH</th><th>ORDERS</th><th>ORDER VALUE</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Manchester</strong></td><td>86</td><td>J$640,000</td></tr>
+                                <tr><td><strong>St. Elizabeth</strong></td><td>67</td><td>J$500,000</td></tr>
+                                <tr><td><strong>St. Mary</strong></td><td>51</td><td>J$380,000</td></tr>
+                                <tr><td><strong>Other parishes</strong></td><td>42</td><td>J$300,000</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Column: Health & Downloads -->
+                <div class="reports-right-col">
+                    <div class="panel-box mint" style="margin-bottom: 25px;">
+                        <h3>Order fulfilment</h3>
+                        <ul class="status-list" style="margin-bottom: 25px;">
+                            <li style="display:flex; justify-content:space-between;">Delivered <strong>198</strong></li>
+                            <li style="display:flex; justify-content:space-between;">Ready for pickup <strong>28</strong></li>
+                            <li style="display:flex; justify-content:space-between;">Needs confirmation <strong>16</strong></li>
+                            <li style="display:flex; justify-content:space-between;">Disputed <strong>4</strong></li>
+                        </ul>
+                        
+                        <h3 style="font-size:1rem; margin-bottom:10px;">Active listings</h3>
+                        <p style="font-size:0.85rem; color:#666; margin-bottom:10px;">96 crops · 32 livestock</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <p style="font-size:0.75rem; color:#888;">75% crops / 25% livestock</p>
+                    </div>
+
+                    <div class="panel-box mint">
+                        <h3>Download reports</h3>
+                        <p class="panel-note" style="margin-bottom:15px;">Export a snapshot for the selected reporting period.</p>
+                        
+                        <div class="doc-item"><span>Orders & payments · CSV</span><a href="#" class="action-link">⬇</a></div>
+                        <div class="doc-item"><span>Farmer verification · CSV</span><a href="#" class="action-link">⬇</a></div>
+                        <div class="doc-item"><span>Marketplace overview · PDF</span><a href="#" class="action-link">⬇</a></div>
+                        
+                        <p class="footer-note" style="margin-top:15px; margin-bottom:0;">Includes only data available to your administrator role.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-note">Reporting period: 1–6 Oct 2026 · Last updated 6 Oct, 10:42 AM · All monetary values in JMD.</p>
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust.</p>
+        <div>
+            <a href="#">Help centre</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="../converter.html">JMD J$</a>
+        </div>
+    </footer>
+</body>
+</html>

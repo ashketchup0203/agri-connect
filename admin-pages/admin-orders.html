@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css">
+    <title>Order Monitoring | Agri Connect</title>
+</head>
+<body class="admin-body">
+
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;"></a>
+        </div>
+        <div class="title">ADMINISTRATION</div>
+        <a href="../index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li><a href="../admin-pages/admin.html">📊 Overview</a></li>
+                <li><a href="../admin-pages/admin-farmer-verification.html">✅ Farmer verification</a></li>
+                <li><a href="../admin-pages/admin-listings.html">📦 Listings</a></li>
+                <li><a href="../admin-pages/admin-orders.html" class="active">📄 Orders</a></li>
+                <li><a href="../admin-pages/admin-disputes.html">⚖️ Disputes</a></li>
+                <li><a href="../admin-pages/admin-reports.html">📈 Reports</a></li>
+                <li><a href="../admin-pages/admin-settings.html">⚙️ Settings</a></li>
+            </ul>
+            <div class="sidebar-footer-card">
+                <h4>🛡️ A trusted marketplace</h4>
+                <p>Keep every transaction safe, fair and local.</p>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <div>
+                    <p class="header-subtitle">ADMIN / ORDERS</p>
+                    <h1>Keep each order moving.</h1>
+                    <p class="header-desc">Monitor payments, fulfilment and issues across the marketplace.</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p class="metric-title">Orders this month</p>
+                    <h2 class="metric-value">246</h2>
+                    <p class="metric-sub">1–6 Oct 2026</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Total order value</p>
+                    <h2 class="metric-value">J$1.82M</h2>
+                    <p class="metric-sub">All amounts in JMD</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Open disputes</p>
+                    <h2 class="metric-value">4</h2>
+                    <p class="metric-sub">1 requires action today</p>
+                </div>
+            </div>
+
+            <div class="tabs-row">
+                <button class="tab-btn active">All orders</button>
+                <button class="tab-btn">Needs confirmation</button>
+                <button class="tab-btn">Ready for pickup</button>
+                <button class="tab-btn">Delivered</button>
+            </div>
+
+            <div class="search-row">
+                <input type="text" placeholder="Search order ID, buyer or farmer...">
+                <select>
+                    <option>1–6 Oct 2026</option>
+                </select>
+            </div>
+
+            <div class="data-section">
+                <div class="section-header">
+                    <h3>Recent orders</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ORDER / DATE</th>
+                            <th>BUYER / FARM</th>
+                            <th>TOTAL</th>
+                            <th>PAYMENT</th>
+                            <th>FULFILMENT</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="selected-row">
+                            <td><strong>AC-1048</strong><br><span class="subtext">6 Oct 2026</span></td>
+                            <td>Daniel Brown<br><span class="subtext">Green Valley Farm</span></td>
+                            <td>J$5,050</td>
+                            <td>Payment secured</td>
+                            <td>Needs confirmation</td>
+                            <td>Selected</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AC-1047</strong><br><span class="subtext">6 Oct 2026</span></td>
+                            <td>Alicia Reid<br><span class="subtext">Green Valley Farm</span></td>
+                            <td>J$5,000</td>
+                            <td>Payment secured</td>
+                            <td>Ready for pickup</td>
+                            <td><a href="#" class="action-link">View &rarr;</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AC-1042</strong><br><span class="subtext">5 Oct 2026</span></td>
+                            <td>Devon Clarke<br><span class="subtext">Green Valley Farm</span></td>
+                            <td>J$4,300</td>
+                            <td>Paid out</td>
+                            <td>Delivered</td>
+                            <td><a href="#" class="action-link">View &rarr;</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>AC-1036</strong><br><span class="subtext">4 Oct 2026</span></td>
+                            <td>Tasha Morgan<br><span class="subtext">Riverbend Organics</span></td>
+                            <td>J$3,500</td>
+                            <td>On hold</td>
+                            <td>Dispute open</td>
+                            <td><a href="#" class="action-link">View &rarr;</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bottom-panel-grid">
+                <div class="panel-box peach">
+                    <p class="panel-subtitle">Order AC-1048</p>
+                    <h3>Daniel Brown · Green Valley Farm</h3>
+                    
+                    <div class="order-summary-list">
+                        <div class="order-item"><span>Yellow yam · 10 lb × J$250</span><span>J$2,500</span></div>
+                        <div class="order-item"><span>Tomatoes · 5 lb × J$350</span><span>J$1,750</span></div>
+                        <div class="order-item"><span>Delivery</span><span>J$800</span></div>
+                        <div class="order-item total"><span>Order total</span><span>J$5,050</span></div>
+                    </div>
+                </div>
+
+                <div class="panel-box mint">
+                    <h3>Awaiting farmer confirmation</h3>
+                    <ul class="status-list">
+                        <li class="completed">Order placed · 6 Oct, 9:12 AM</li>
+                        <li class="completed">Payment secured · 6 Oct, 9:13 AM</li>
+                        <li class="pending">Farmer confirmation · Pending</li>
+                        <li class="pending">Delivery and buyer confirmation · Upcoming</li>
+                    </ul>
+                    <p class="panel-note">Payment is secured until the order is complete. Contact the farmer if confirmation is delayed.</p>
+                    <div class="panel-actions">
+                        <button class="btn-primary">Contact farmer</button>
+                        <button class="btn-secondary">View payment</button>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-note">ℹ️ Payment changes and cancellations require a reason and are recorded in the activity log.</p>
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust.</p>
+        <div>
+            <a href="#">Help centre</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="../converter.html">JMD J$</a>
+        </div>
+    </footer>
+</body>
+</html>

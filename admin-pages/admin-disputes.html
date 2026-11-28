@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css">
+    <title>Disputes | Agri Connect</title>
+</head>
+<body class="admin-body">
+
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;"></a>
+        </div>
+        <div class="title">ADMINISTRATION</div>
+        <a href="../index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li><a href="../admin-pages/admin.html">📊 Overview</a></li>
+                <li><a href="../admin-pages/admin-farmer-verification.html">✅ Farmer verification</a></li>
+                <li><a href="../admin-pages/admin-listings.html">📦 Listings</a></li>
+                <li><a href="../admin-pages/admin-orders.html">📄 Orders</a></li>
+                <li><a href="../admin-pages/admin-disputes.html" class="active">⚖️ Disputes</a></li>
+                <li><a href="../admin-pages/admin-reports.html">📈 Reports</a></li>
+                <li><a href="../admin-pages/admin-settings.html">⚙️ Settings</a></li>
+            </ul>
+            <div class="sidebar-footer-card">
+                <h4>🛡️ A trusted marketplace</h4>
+                <p>Keep every transaction safe, fair and local.</p>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <div>
+                    <p class="header-subtitle">ADMIN / DISPUTES</p>
+                    <h1>Resolve issues. Protect trust.</h1>
+                    <p class="header-desc">Review evidence and help farmers and buyers reach a fair outcome.</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p class="metric-title">Open disputes</p>
+                    <h2 class="metric-value">4</h2>
+                    <p class="metric-sub">1 due today</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Awaiting response</p>
+                    <h2 class="metric-value">2</h2>
+                    <p class="metric-sub">Buyer or farmer follow-up</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Resolved this month</p>
+                    <h2 class="metric-value">18</h2>
+                    <p class="metric-sub">Outcomes recorded in activity log</p>
+                </div>
+            </div>
+
+            <div class="tabs-row">
+                <button class="tab-btn active">Open (4)</button>
+                <button class="tab-btn">Awaiting response (2)</button>
+                <button class="tab-btn">Resolved</button>
+            </div>
+
+            <div class="search-row">
+                <input type="text" placeholder="Search case, order or customer...">
+                <select>
+                    <option>Priority: Due soon</option>
+                </select>
+            </div>
+
+            <div class="disputes-layout">
+                <div class="case-list-col">
+                    <h3 class="col-title">Open cases</h3>
+                    
+                    <div class="case-list-item active">
+                        <div class="case-header">
+                            <span>D-008 · Order AC-1036</span>
+                        </div>
+                        <h4>Bruised plantains on delivery</h4>
+                        <p>Tasha Morgan · Riverbend Organics<br>Due today · Evidence received</p>
+                    </div>
+
+                    <div class="case-list-item">
+                        <div class="case-header">
+                            <span>D-009 · Order AC-1040</span>
+                        </div>
+                        <h4>Quantity received differs</h4>
+                        <p>Keisha Lewis · Sunrise Poultry<br>Awaiting farmer response</p>
+                    </div>
+                    
+                    <div class="case-list-item">
+                        <div class="case-header">
+                            <span>D-010 · Order AC-1044</span>
+                        </div>
+                        <h4>Pickup not completed</h4>
+                        <p>Dwayne Smith · Hilltop Harvest<br>Awaiting buyer response</p>
+                    </div>
+                </div>
+
+                <div class="panel-box peach">
+                    <p class="panel-subtitle">D-008 · ORDER AC-1036</p>
+                    <h3>Bruised plantains on delivery</h3>
+                    
+                    <div class="case-detail-banner">
+                        <span><strong>Due today</strong></span>
+                        <span>Order value: J$3,500</span>
+                    </div>
+
+                    <div class="panel-details-list">
+                        <p><strong>BUYER REPORT</strong><br>Tasha Morgan reports that plantains arrived bruised and is requesting a partial refund.</p>
+                        <p><strong>FARMER RESPONSE</strong><br>Riverbend Organics has submitted a response. Review both parties' evidence before deciding the outcome.</p>
+                    </div>
+
+                    <div class="evidence-grid">
+                        <div class="doc-item"><span>Buyer photos · 2 files</span><a href="#" class="action-link">Review &rarr;</a></div>
+                        <div class="doc-item"><span>Farmer response · 1 file</span><a href="#" class="action-link">Review &rarr;</a></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>RESOLUTION</label>
+                        <select>
+                            <option>Select outcome: refund, replacement or no refund</option>
+                        </select>
+                        <textarea placeholder="Add your decision and the reason. Both parties will receive a summary."></textarea>
+                    </div>
+
+                    <div class="panel-actions">
+                        <button class="btn-primary">Save resolution</button>
+                        <button class="btn-secondary">Request more evidence</button>
+                    </div>
+                    <p class="footer-note" style="margin-top:15px; margin-bottom:0;">No funds move until a resolution is confirmed.</p>
+                </div>
+            </div>
+            
+            <div class="data-section" style="margin-top:25px;">
+                <div class="section-header"><h3>Case activity</h3></div>
+                <ul class="activity-log">
+                    <li><strong>6 Oct, 10:15 AM</strong> · Evidence received from Riverbend Organics</li>
+                    <li><strong>5 Oct, 3:40 PM</strong> · Buyer photos added to case</li>
+                    <li><strong>5 Oct, 2:18 PM</strong> · Dispute opened · Payment placed on hold</li>
+                </ul>
+            </div>
+            <p class="panel-note">ℹ️ Be fair to both parties. All evidence, messages and resolution decisions are retained in the case history.</p>
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust.</p>
+        <div>
+            <a href="#">Help centre</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="../converter.html">JMD J$</a>
+        </div>
+    </footer>
+</body>
+</html>

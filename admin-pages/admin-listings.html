@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css">
+    <title>Listings Moderation | Agri Connect</title>
+</head>
+<body class="admin-body">
+
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;"></a>
+        </div>
+        <div class="title">ADMINISTRATION</div>
+        <a href="../index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li><a href="../admin-pages/admin.html">📊 Overview</a></li>
+                <li><a href="../admin-pages/admin-farmer-verification.html">✅ Farmer verification</a></li>
+                <li><a href="../admin-pages/admin-listings.html" class="active">📦 Listings</a></li>
+                <li><a href="../admin-pages/admin-orders.html">📄 Orders</a></li>
+                <li><a href="../admin-pages/admin-disputes.html">⚖️ Disputes</a></li>
+                <li><a href="../admin-pages/admin-reports.html">📈 Reports</a></li>
+                <li><a href="../admin-pages/admin-settings.html">⚙️ Settings</a></li>
+            </ul>
+            <div class="sidebar-footer-card">
+                <h4>🛡️ A trusted marketplace</h4>
+                <p>Keep every transaction safe, fair and local.</p>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <div class="admin-header">
+                <div>
+                    <p class="header-subtitle">ADMIN / LISTINGS</p>
+                    <h1>Keep every listing market-ready.</h1>
+                    <p class="header-desc">Review listing updates, resolve flags and keep produce information accurate.</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p class="metric-title">Active listings</p>
+                    <h2 class="metric-value">128</h2>
+                    <p class="metric-sub">96 crops · 32 livestock</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Updates to review</p>
+                    <h2 class="metric-value">6</h2>
+                    <p class="metric-sub">Changes not yet published</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Flagged listings</p>
+                    <h2 class="metric-value">3</h2>
+                    <p class="metric-sub">Health, quantity and quality</p>
+                </div>
+            </div>
+
+            <div class="tabs-row">
+                <button class="tab-btn active">Needs review (6)</button>
+                <button class="tab-btn">Active (128)</button>
+                <button class="tab-btn">Suspended</button>
+            </div>
+
+            <div class="search-row">
+                <input type="text" placeholder="Search listing, farm or listing ID...">
+                <select>
+                    <option>All categories</option>
+                    <option>Crops</option>
+                    <option>Livestock</option>
+                </select>
+            </div>
+
+            <div class="data-section">
+                <div class="section-header">
+                    <h3>Listing updates awaiting review</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>LISTING / FARM</th>
+                            <th>CATEGORY</th>
+                            <th>PRICE</th>
+                            <th>REASON</th>
+                            <th>SUBMITTED</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="selected-row">
+                            <td><strong>Green plantain</strong><br><span class="subtext">Riverbend Organics</span></td>
+                            <td>Crops</td>
+                            <td>J$180 / lb</td>
+                            <td>New farmer listing</td>
+                            <td>6 Oct 2026</td>
+                            <td>Selected</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Boer goat · young buck</strong><br><span class="subtext">Cedar Hill Livestock</span></td>
+                            <td>Livestock</td>
+                            <td>J$45,000</td>
+                            <td>Health record updated</td>
+                            <td>6 Oct 2026</td>
+                            <td><a href="#" class="action-link">Review &rarr;</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Free-range laying hens</strong><br><span class="subtext">Sunrise Poultry</span></td>
+                            <td>Livestock</td>
+                            <td>J$2,800 / bird</td>
+                            <td>Quantity mismatch</td>
+                            <td>5 Oct 2026</td>
+                            <td><a href="#" class="action-link">Review &rarr;</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bottom-panel-grid">
+                <div class="panel-box peach">
+                    <p class="panel-subtitle">LISTING REVIEW · GREEN PLANTAIN</p>
+                    <img src="img/green-plantains.jpg" alt="Green Plantain" class="panel-img">
+                    <h3>Green plantain</h3>
+                    <p class="subtext">Riverbend Organics · St. Mary</p>
+                    <p class="panel-price">J$180 / lb</p>
+                </div>
+
+                <div class="panel-box mint">
+                    <h3>Review before publishing</h3>
+                    <div class="panel-details-list">
+                        <p><strong>FARMER STATUS</strong><br>✔ Verified farmer</p>
+                        <p><strong>LISTING DETAILS</strong><br>Crops · Sold by the pound · Pickup in St. Mary</p>
+                        <p><strong>MODERATION CHECKLIST</strong><br>✔ Clear product description<br>✔ Price and unit provided<br>✔ Product image included</p>
+                    </div>
+                    <div class="panel-actions">
+                        <button class="btn-primary">Approve listing</button>
+                        <button class="btn-secondary">Request changes</button>
+                    </div>
+                    <a href="#" class="danger-link">Suspend listing &rarr;</a>
+                </div>
+            </div>
+            <p class="footer-note">ℹ️ Approvals and changes are recorded in the activity log. Farmers are notified of the outcome.</p>
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust.</p>
+        <div>
+            <a href="#">Help centre</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="../converter.html">JMD J$</a>
+        </div>
+    </footer>
+</body>
+</html>
