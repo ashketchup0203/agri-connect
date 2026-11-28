@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/index.css">
+    <title>Farmer Profile | Agri Connect</title>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="img/png_ver/logo2.png" alt="Agri Connect"></a>
+        </div>
+        <nav>
+            <a href="index.html">Marketplace</a>
+            <a href="#">My orders</a>
+            <a href="#">Farmer hub</a>
+        </nav>
+        <div class="header-icons">
+            <a href="cart.html" class="icon-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span>Cart (2)</span>
+            </a>
+            <a href="#" class="icon-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </a>
+            <a href="profile.html" class="profile-btn">
+                <div class="avatar-small">AAO</div>
+                <span>Ash A. ⌄</span>
+            </a>
+        </div>
+    </header>
+        
+        <!-- Page Header (Back inside main) -->
+        <div class="profile-header">
+            <p class="profile-subtitle">MY ACCOUNT / FARMER PROFILE</p>
+            <h1>Your account, rooted in trust.</h1>
+            <p>Manage your personal details, farm information and verification.</p>
+        </div>
+       
+    <!-- MAIN CONTENT -->
+    <main class="profile-page">
+
+
+        <div class="profile-grid">
+            
+            <!-- LEFT COLUMN: Sidebar Menu -->
+            <aside class="profile-sidebar">
+                <div class="profile-summary-card">
+                    <div class="avatar-large">AAO</div>
+                    <h2>Ash Allen-O'Hara</h2>
+                    <p class="member-since">Member since March 2023</p>
+                    <span class="role-badge">Farmer & Buyer</span>
+                </div>
+
+                <!-- Nav Links with data-target attributes -->
+                <nav class="profile-nav">
+                    <a href="#" class="active" data-target="pane-personal">Personal information</a>
+                    <a href="#" data-target="pane-farm">Farm & verification</a>
+                    <a href="#" data-target="pane-delivery">Delivery addresses</a>
+                    <a href="#" data-target="pane-payment">Payment methods</a>
+                    <a href="#" data-target="pane-security">Security</a>
+                    <a href="#" data-target="pane-notifications">Notifications</a>
+                </nav>
+
+                <!-- YOUR UNTOUCHED LOGOUT BUTTON -->
+                <button class="sign-out-btn">
+                    <div class="sign"><svg viewBox="0 0 512 512"><path d="M377.9 105.9L500.7 228.7c7.2 7.2 11.3 17.1 11.3 27.3s-4.1 20.1-11.3 27.3L377.9 406.1c-6.4 6.4-15 9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9l0-62.1-128 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l128 0 0-62.1c0-18.7 15.2-33.9 33.9-33.9c9 0 17.6 3.6 24 9.9zM160 96L96 96c-17.7 0-32 14.3-32 32l0 256c0 17.7 14.3 32 32 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32z"></path></svg></div>
+                    <div class="text">Logout</div>
+                </button>
+            </aside>
+
+            <!-- MIDDLE COLUMN: Content Panes -->
+            <div class="profile-content">
+                
+                <!-- PANE 1: Personal Info -->
+                <div id="pane-personal" class="profile-pane active-pane">
+                    <div class="profile-card">
+                        <h3>Personal information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>First name</label>
+                                <input type="text" value="Ash">
+                            </div>
+                            <div class="form-group">
+                                <label>Last name</label>
+                                <input type="text" value="Allen-O'Hara">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email address</label>
+                            <input type="email" value="ash@angelenginefarm.jm">
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="text" value="+1 (876) 555-0199">
+                            </div>
+                            <div class="form-group">
+                                <label>Parish</label>
+                                <select>
+                                    <option selected>St. Elizabeth</option>
+                                    <option>Manchester</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="save-btn-dark">Save changes</button>
+                    </div>
+                </div>
+
+                <!-- PANE 2: Farm & Verification -->
+                <div id="pane-farm" class="profile-pane">
+                    <div class="profile-card">
+                        <h3>Farm information</h3>
+                        <div class="form-group">
+                            <label>Farm name</label>
+                            <input type="text" value="Angel Engine Farm">
+                        </div>
+                        <div class="form-group">
+                            <label>Farm location</label>
+                            <input type="text" value="New Forest, St. Elizabeth, Jamaica" readonly style="background-color: #f5f5f5; color: #666;">
+                        </div>
+                        <p class="form-hint">Your farm location appears on listings. Exact pickup directions are shared only with confirmed buyers.</p>
+                        <button class="save-btn-dark">Update farm details</button>
+                    </div>
+
+                    <!-- Active Listings Preview -->
+                    <div class="profile-card listings-preview" style="margin-top: 25px;">
+                        <div class="listings-header">
+                            <h3>Your active listings</h3>
+                            <a href="farmer-profile-view.html" class="action-link">View public profile &rarr;</a>
+                        </div>
+                        <div class="mini-product-grid" id="active-listings-grid">
+                            <!-- JS will inject your 4 products here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder Panes -->
+                <div id="pane-delivery" class="profile-pane">
+                    <div class="profile-card"><h3>Delivery addresses</h3><p style="color:#666; margin-top:10px;">No saved addresses yet.</p></div>
+                </div>
+                <div id="pane-payment" class="profile-pane">
+                    <div class="profile-card"><h3>Payment methods</h3><p style="color:#666; margin-top:10px;">Visa ending in 4242 (Default)</p></div>
+                </div>
+                <div id="pane-security" class="profile-pane">
+                    <div class="profile-card"><h3>Security</h3><button class="save-btn-dark" style="margin-top:10px;">Change Password</button></div>
+                </div>
+                <div id="pane-notifications" class="profile-pane">
+                    <div class="profile-card"><h3>Notifications</h3><p style="color:#666; margin-top:10px;">All notifications are currently ON.</p></div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Verification Status -->
+            <aside class="profile-right-sidebar">
+                <div class="verification-card">
+                    <div class="verification-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Verified farmer</h3>
+                    <p>Your identity and farm have been approved. You can publish listings and receive orders.</p>
+                    <p class="verification-date">Approved 14 March 2023 · AC-F0042</p>
+                    <a href="farmer-profile-view.html" style="text-decoration: none;">
+                        <button class="view-public-btn">View public farm profile</button>
+                    </a>
+                </div>
+
+                <div class="profile-card documents-card">
+                    <h3>Verification documents</h3>
+                    <div class="doc-status">
+                        <p><strong>Government-issued ID</strong></p>
+                        <p class="status-verified">✔ Verified · Securely stored</p>
+                    </div>
+                    <div class="doc-status">
+                        <p><strong>Farm registration / RADA</strong></p>
+                        <p class="status-verified">✔ Verified · Securely stored</p>
+                    </div>
+                    <div class="doc-status">
+                        <p><strong>Proof of farm address</strong></p>
+                        <p class="status-verified">✔ Verified · Securely stored</p>
+                    </div>
+                    <p class="doc-note">Changed your farm details? Contact support to keep your verification up to date.</p>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. <i>From di farm, to yuh pot!!</i></p>
+                <div class="footer-links">
+                    <a href="#">Help centre</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="converter.html">JMD J$</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/product-data.js"></script>
+    <script src="js/farmer-profile.js"></script>
+
+        
+</body>
+</html>

@@ -47,6 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById('th-detail-4').textContent = "HEALTH";
         }
         // ---------------------------
+        const tabReviews = document.getElementById('tab-reviews');
     }
 
     // ==========================================
@@ -125,4 +126,192 @@ document.addEventListener("DOMContentLoaded", () => {
             updateTotal();
         });
     }
+
+    // ==========================================
+    // 3. TAB SWITCHING LOGIC
+    // ==========================================
+    const tabInfo = document.querySelector('.tab-headers a:nth-child(1)');
+    const tabDelivery = document.querySelector('.tab-headers a:nth-child(2)');
+    const tabReviews = document.getElementById('tab-reviews');
+
+    const contentInfo = document.getElementById('product-info-content');
+    const contentReviews = document.getElementById('reviews-content');
+
+    if (tabInfo && tabReviews) {
+        // Click "Product Information"
+        tabInfo.addEventListener('click', (e) => {
+            e.preventDefault();
+            tabInfo.classList.add('active');
+            tabReviews.classList.remove('active');
+            
+            contentInfo.style.display = 'flex'; // It's a flexbox
+            contentReviews.style.display = 'none';
+        });
+
+        // Click "Reviews"
+        tabReviews.addEventListener('click', (e) => {
+            e.preventDefault();
+            tabReviews.classList.add('active');
+            tabInfo.classList.remove('active');
+            
+            contentInfo.style.display = 'none';
+            contentReviews.style.display = 'grid'; // It's a CSS grid
+        });
+    }
+
+        // ==========================================
+    // 4. WRITE A REVIEW MODAL LOGIC
+    // ==========================================
+    const openModalBtn = document.getElementById('open-review-btn');
+    const closeModalBtn = document.getElementById('close-review-btn');
+    const reviewModal = document.getElementById('review-modal');
+
+    if (openModalBtn && reviewModal) {
+        // Open Modal
+        openModalBtn.addEventListener('click', () => {
+            reviewModal.style.display = 'flex';
+        });
+
+        // Close Modal on X click
+        closeModalBtn.addEventListener('click', () => {
+            reviewModal.style.display = 'none';
+        });
+
+        // Close Modal when clicking outside the box
+        window.addEventListener('click', (e) => {
+            if (e.target === reviewModal) {
+                reviewModal.style.display = 'none';
+            }
+        });
+
+    }
+
+
+        // ==========================================
+    // 5. DYNAMIC REVIEWS & LOCALSTORAGE LOGIC
+    // ==========================================
+    
+    // Grab the product ID from the URL (or default to yam)
+    const reviewUrlParams = new URLSearchParams(window.location.search);
+    const reviewProductId = reviewUrlParams.get('id') || 'yam';
+
+    // Retrieve user-submitted reviews from LocalStorage (or an empty array if none)
+    let userReviews = JSON.parse(localStorage.getItem('agri_reviews')) || {};
+    
+    // Combine default dummy reviews with user-submitted ones
+    const defaultReviews = product ? (product.reviews || []) : [];
+    const currentProductUserReviews = userReviews[reviewProductId] || [];
+    const allReviews = [...currentProductUserReviews, ...defaultReviews]; // User reviews show first
+
+    // Function to render the review section
+    function renderReviews() {
+        const reviewListContainer = document.getElementById('review-list-container');
+        const tabCount = document.getElementById('tab-review-count');
+        const totalCount = document.getElementById('total-review-count');
+        
+        if (!reviewListContainer) return;
+
+        // Update counts everywhere
+        if (tabCount) tabCount.textContent = allReviews.length;
+        if (totalCount) totalCount.textContent = allReviews.length;
+        document.querySelector('.reviews').innerHTML = `★ 4.9 (${allReviews.length} reviews) · <span id="product-parish">${product.parish}</span>, Jamaica`;
+
+        // Clear current list
+        reviewListContainer.innerHTML = '';
+
+        // Math for rating summary
+        let starCounts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+        let totalRating = 0;
+
+        allReviews.forEach(review => {
+            starCounts[review.rating]++;
+            totalRating += review.rating;
+
+            // Generate HTML for the review card
+            const starHTML = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+            
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="avatar-small" style="background:#E8F0EA; color:var(--dark-spruce);">${review.initials}</div>
+                        <div>
+                            <h4>${review.name}</h4>
+                            <p class="review-date">${review.date}</p>
+                        </div>
+                    </div>
+                    <div class="stars small" style="color: var(--olive);">${starHTML}</div>
+                </div>
+                <p class="review-text">${review.text}</p>
+            `;
+            reviewListContainer.appendChild(card);
+        });
+
+        // Calculate Average
+        if (allReviews.length > 0) {
+            const avg = (totalRating / allReviews.length).toFixed(1);
+            document.getElementById('avg-rating').textContent = avg;
+            
+            // Update summary bars
+            [5, 4, 3, 2, 1].forEach(star => {
+                document.getElementById(`count-${star}`).textContent = starCounts[star];
+                const percentage = (starCounts[star] / allReviews.length) * 100;
+                document.getElementById(`bar-${star}`).style.width = `${percentage}%`;
+            });
+        } else {
+            document.getElementById('avg-rating').textContent = "0.0";
+            document.getElementById('review-list-container').innerHTML = "<p style='color:#666;'>No reviews yet. Be the first to write one!</p>";
+        }
+    }
+
+    // Call it on load
+    if (document.getElementById('review-list-container')) {
+        renderReviews();
+    }
+
+    // Handle Submitting a New Review
+    const reviewForm = document.getElementById('review-form');
+    
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const ratingInput = document.querySelector('input[name="star-radio"]:checked');
+            const textInput = document.querySelector('.review-modal-content textarea').value;
+            
+            if (!ratingInput) {
+                alert("Please select a star rating before submitting.");
+                return;
+            }
+
+            // Create new review object
+            const newReview = {
+                name: "You (Verified Buyer)",
+                initials: "ME",
+                date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+                rating: parseInt(ratingInput.value),
+                text: textInput
+            };
+
+            // Update LocalStorage
+            if (!userReviews[reviewProductId]) {
+                userReviews[reviewProductId] = [];
+            }
+            userReviews[reviewProductId].unshift(newReview); // Add to the beginning
+            
+            localStorage.setItem('agri_reviews', JSON.stringify(userReviews));
+
+            // Update UI
+            allReviews.unshift(newReview); // Add to current memory
+            renderReviews(); // Re-draw the list
+
+            // Close and reset
+            document.getElementById('review-modal').style.display = 'none';
+            reviewForm.reset();
+        });
+    }
+
+    
 });
