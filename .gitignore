@@ -151,3 +151,6 @@ vite.config.ts.timestamp-*
 # Uploaded listing photos and private documents
 uploads/
 private_uploads/
+
+# Online storage folder (Clever Cloud FS Bucket mount)
+storage/

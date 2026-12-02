@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css">
+    <title>Reports | Agri Connect</title>
+</head>
+<body class="admin-body">
+
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;"></a>
+        </div>
+        <div class="title">ADMINISTRATION</div>
+        <div class="admin-user">
+            <span id="admin-name"></span>
+            <a href="../index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+            <button type="button" class="admin-signout" id="admin-signout">Sign out</button>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="admin.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-farmer-verification.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        Farmer verification
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-listings.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        Listings
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-orders.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Orders
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-disputes.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        Disputes
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-community.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        Community
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-reports.html" class="active">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Reports
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-settings.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer-card">
+                <h4>🛡️ A trusted marketplace</h4>
+                <p>Keep every transaction safe, fair and local.</p>
+            </div>
+        </aside>
+
+        <main class="admin-content" data-admin-page="reports">
+            <div class="admin-header">
+                <div>
+                    <p class="header-subtitle">ADMIN / REPORTS</p>
+                    <h1>See how the marketplace is growing.</h1>
+                    <p class="header-desc">Track order value, demand and marketplace health in one place.</p>
+                </div>
+            </div>
+
+            <p class="admin-message" id="admin-message" role="status" hidden></p>
+
+            <div class="search-row report-period">
+                <select id="period-preset" aria-label="Reporting period">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="month">This month</option>
+                    <option value="lastmonth">Last month</option>
+                    <option value="90">Last 90 days</option>
+                    <option value="year">This year</option>
+                    <option value="custom">Custom dates</option>
+                </select>
+                <input type="date" id="period-from" aria-label="From">
+                <input type="date" id="period-to" aria-label="To">
+                <button class="btn-primary" id="period-apply" style="padding: 12px 25px;">Show report</button>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <p class="metric-title">Total order value</p>
+                    <h2 class="metric-value" id="m-value">–</h2>
+                    <p class="metric-sub" id="m-value-sub">&nbsp;</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Orders placed</p>
+                    <h2 class="metric-value" id="m-orders">–</h2>
+                    <p class="metric-sub" id="m-orders-sub">&nbsp;</p>
+                </div>
+                <div class="metric-card">
+                    <p class="metric-title">Active listings</p>
+                    <h2 class="metric-value" id="m-listings">–</h2>
+                    <p class="metric-sub" id="m-listings-sub">&nbsp;</p>
+                </div>
+            </div>
+
+            <div class="reports-grid">
+                <div class="reports-left-col">
+                    <div class="panel-box peach" style="margin-bottom: 25px;">
+                        <h3>Total order value</h3>
+                        <p class="panel-note" style="margin-bottom:20px;" id="chart-note"></p>
+                        <div class="bar-chart-container" id="chart"></div>
+                        <p class="footer-note" style="margin-top:15px;" id="chart-foot">Values in JMD. Order value includes delivery charges; cancelled orders are left out.</p>
+                    </div>
+
+                    <div class="data-section">
+                        <div class="section-header"><h3>Orders by parish</h3></div>
+                        <table>
+                            <thead><tr><th>PARISH</th><th>ORDERS</th><th>ORDER VALUE</th></tr></thead>
+                            <tbody id="parishes"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="data-section">
+                        <div class="section-header"><h3>Top products</h3></div>
+                        <table>
+                            <thead><tr><th>PRODUCT / FARM</th><th>SOLD</th><th>ORDER VALUE</th></tr></thead>
+                            <tbody id="products"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="reports-right-col">
+                    <div class="panel-box mint" style="margin-bottom: 25px;">
+                        <h3>Order fulfilment</h3>
+                        <ul class="status-list" style="margin-bottom: 25px;" id="fulfilment"></ul>
+                        <h3 style="font-size:1rem; margin-bottom:10px;">Active listings</h3>
+                        <p style="font-size:0.85rem; color:#666; margin-bottom:10px;" id="split-text"></p>
+                        <div class="progress-bar-container">
+                            <div class="progress-fill" id="split-bar" style="width: 0%;"></div>
+                        </div>
+                        <p style="font-size:0.75rem; color:#888;" id="split-pct"></p>
+                        <h3 style="font-size:1rem; margin: 20px 0 10px;">Farmers</h3>
+                        <p style="font-size:0.85rem; color:#666;" id="farmers-text"></p>
+                    </div>
+
+                    <div class="panel-box mint">
+                        <h3>Download reports</h3>
+                        <p class="panel-note" style="margin-bottom:15px;">Spreadsheet (CSV) files that open in Excel. Orders follow the selected period; farmers and listings show everything.</p>
+                        <div class="doc-item"><span>Orders &amp; payments · CSV</span><a href="#" class="action-link" data-export="orders">⬇ Download</a></div>
+                        <div class="doc-item"><span>Farmers &amp; verification · CSV</span><a href="#" class="action-link" data-export="farmers">⬇ Download</a></div>
+                        <div class="doc-item"><span>Listings · CSV</span><a href="#" class="action-link" data-export="listings">⬇ Download</a></div>
+                        <h3 style="font-size:1rem; margin: 20px 0 10px;">Recent downloads</h3>
+                        <ul class="activity-log" id="exports"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <p class="footer-note" id="report-foot"></p>
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust.</p>
+        <div>
+            <a href="../Agri Connect - Help Center.html">Help centre</a>
+            <a href="../Agri Connect - Terms of Use.html">Terms</a>
+            <a href="../Agri Connect - Privacy Policy.html">Privacy</a>
+            <a href="../converter.html">JMD J$</a>
+        </div>
+    </footer>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

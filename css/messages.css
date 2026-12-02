@@ -1,0 +1,105 @@
+/* =========================================
+   MESSAGES PAGE + CHAT WIDGET + FARM PAGE extras
+   ========================================= */
+[hidden] { display: none !important; }
+
+/* ----- Messages page ----- */
+.messages-page { display: block; max-width: 1100px; margin: 0 auto 60px; padding: 0 20px; }
+.messages-layout {
+    display: grid; grid-template-columns: 320px 1fr; height: 560px;
+    background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+}
+.conversation-list { background: var(--card-bg, #FAD6A5); overflow-y: auto; border-right: 1px solid rgba(0,0,0,0.06); }
+.conversation {
+    display: flex; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.06); background: transparent; cursor: pointer; font-family: inherit;
+}
+.conversation:hover { background: rgba(255,255,255,0.35); }
+.conversation.active { background: #FDE1BD; box-shadow: inset 4px 0 0 var(--dark-spruce, #1f3d2e); }
+.conversation-avatar {
+    flex: 0 0 40px; height: 40px; border-radius: 50%; background: var(--dark-spruce, #1f3d2e); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;
+}
+.conversation-text { min-width: 0; flex: 1; }
+.conversation-text strong { font-size: 0.95rem; color: var(--ink-black, #1a1a1a); }
+.conversation-text small {
+    display: block; font-size: 0.8rem; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
+}
+.conversation-when { color: #999 !important; font-size: 0.72rem !important; }
+.unread {
+    display: inline-block; margin-left: 8px; background: #C62828; color: #fff; border-radius: 10px;
+    padding: 0 7px; font-size: 0.7rem; font-weight: 700; vertical-align: middle;
+}
+.thread { display: flex; flex-direction: column; min-width: 0; }
+.thread-header { padding: 16px 20px; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 0.9rem; color: #555; }
+.thread-header strong { color: var(--ink-black, #1a1a1a); font-size: 1rem; margin-right: 6px; }
+.thread-header a { margin-left: 10px; color: var(--dark-spruce, #1f3d2e); font-weight: 600; font-size: 0.85rem; }
+.thread-messages { flex: 1; }
+.thread .chat-input-area { border-top: 1px solid rgba(0,0,0,0.08); }
+.orders-empty { text-align: center; color: #666; padding: 40px 0; }
+.orders-empty a { color: var(--dark-spruce, #1f3d2e); font-weight: 600; }
+
+/* ----- Chat widget extras ----- */
+.chat-notice { font-size: 0.85rem; color: #666; text-align: center; padding: 20px 10px; line-height: 1.5; }
+.chat-notice a { color: var(--dark-spruce, #1f3d2e); font-weight: 600; }
+.chat-input-area input:disabled { background: #f3f3f3; }
+.message p { white-space: pre-wrap; word-wrap: break-word; }
+
+/* ----- Farm page + product page ----- */
+.farm-page-message { max-width: 700px; margin: 40px auto; text-align: center; color: #555; }
+.farm-page-message a { color: var(--dark-spruce, #1f3d2e); font-weight: 600; }
+.farm-badge.pending { background: #FFF3E0; color: #E65100; }
+.farm-link { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+
+@media (max-width: 760px) {
+    .messages-layout { grid-template-columns: 1fr; height: auto; }
+    .conversation-list { max-height: 220px; }
+    .thread-messages { height: 380px; }
+}
+
+/* ----- My account page ----- */
+.form-status { font-size: 0.85rem; color: #C62828; min-height: 1.2em; margin: 8px 0 12px; }
+.form-status.ok { color: #00695C; }
+.profile-card .invalid { border-color: #C62828 !important; }
+.profile-card textarea {
+    width: 100%; box-sizing: border-box; padding: 12px 15px; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;
+    background-color: #fff9f2; font-family: inherit; font-size: 0.9rem; resize: vertical;
+}
+.farm-photo-preview { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; }
+.pane-text { color: #555; font-size: 0.9rem; line-height: 1.6; margin-top: 10px; }
+.verification-card.not-verified { background: #FFF3E0; }
+.profile-page { display: block; }   /* the heading sits above the three columns */
+
+/* ---------- Settings page (settings.html) ---------- */
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid #eee; cursor: pointer; }
+.setting-row:last-of-type { border-bottom: 0; }
+.setting-row strong { display: block; font-size: 0.95rem; color: #2C3E2D; }
+.setting-row small { display: block; color: #777; font-size: 0.82rem; margin-top: 3px; line-height: 1.5; }
+.switch { appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 44px; height: 24px; border-radius: 12px; background: #ccc; position: relative; cursor: pointer; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.switch:checked { background: #2E7D32; }
+.switch:checked::after { left: 23px; }
+.switch:focus-visible { outline: 2px solid #DEBE95; outline-offset: 2px; }
+#privacy-form:not([hidden]) + #data-card { margin-top: 25px; }
+.must-change { background: #FFF8E1; border-left: 4px solid #F9A825; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px; font-size: 0.92rem; line-height: 1.6; }
+.must-change-bar { background: #FFF8E1; border-bottom: 1px solid #F3D98A; text-align: center; padding: 10px 16px; font-size: 0.9rem; color: #5D4037; }
+.must-change-bar a { color: #2E7D32; font-weight: 700; margin-left: 6px; }
+.profile-page .action-link { color: #2E7D32; font-weight: 600; text-decoration: none; }
+.profile-page .action-link:hover { text-decoration: underline; }
+.profile-page a.save-btn-dark { font-size: 13.33px; font-family: Arial, sans-serif; }
+
+/* ---------- Reporting and removed messages ---------- */
+.message .report-link { background: none; border: 0; padding: 0; margin-left: 8px; font: inherit; font-size: 0.72rem; color: #9a6b3a; cursor: pointer; text-decoration: underline; }
+.message .reported-tag { margin-left: 8px; font-size: 0.72rem; color: #999; }
+.message.removed p { font-style: italic; color: #888; }
+.chat-warning { background: #fff3cd; color: #5d4600; border-radius: 6px; padding: 8px 10px; font-size: 0.8rem; margin: 6px 0; }
+.report-modal { position: fixed; inset: 0; background: rgba(13, 31, 34, .55); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 16px; }
+.report-box { background: #fff9f2; border-radius: 12px; padding: 22px; width: 100%; max-width: 420px; display: grid; gap: 8px; font-family: inherit; }
+.report-box h3 { color: #2C3E2D; margin: 0; }
+.report-box p { color: #555; font-size: 0.88rem; line-height: 1.5; margin: 0 0 4px; }
+.report-box label { font-size: 0.82rem; font-weight: 600; color: #444; }
+.report-box select, .report-box textarea { font: inherit; padding: 9px 10px; border: 1px solid #ddd; border-radius: 6px; background: #fff; }
+.report-error { color: #C62828 !important; }
+.report-actions { display: flex; gap: 8px; margin-top: 6px; }
+.report-send { background: #2C3E2D; color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+.report-cancel { background: none; border: 1px solid #ccc; border-radius: 6px; padding: 10px 16px; cursor: pointer; }

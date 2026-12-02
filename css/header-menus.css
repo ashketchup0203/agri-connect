@@ -173,3 +173,22 @@ header nav a {
         margin-left: 0;
     }
 }
+
+/* ---------- Farmer and admin accounts can't buy (js/auth-header.js) ---------- */
+body.no-cart header a[href="cart.html"] { display: none !important; }
+body.no-cart .quantity-row,
+body.no-cart #add-to-cart,
+body.no-cart #qty-error-max,
+body.no-cart #qty-error-min,
+body.no-cart .delivery-info { display: none !important; }
+.no-cart-note { background: #f4efe0; border-left: 4px solid #6e7d3d; border-radius: 6px; padding: 12px 14px; font-size: 0.9rem; color: #3e4a23; margin: 10px 0 14px; }
+body.no-cart .checkout-header .progress-bar,
+body.no-cart .checkout-grid,
+body.no-cart #order-modal { display: none !important; }
+.no-cart-page { max-width: 560px; margin: 10px auto 40px; text-align: center; background: #FBD9AB; border-radius: 12px; padding: 30px 24px; }
+.no-cart-page h2 { color: #2C3E2D; margin-bottom: 10px; }
+.no-cart-page p { color: #555; line-height: 1.6; margin-bottom: 18px; }
+.no-cart-page .add-to-cart-btn { display: inline-flex; text-decoration: none; width: auto; padding: 12px 22px; }
+/* Farmers and admins can't start chats with farmers, so the "Message" buttons are hidden */
+body.no-cart .farmer-card .message-btn,
+body.no-cart #message-farmer { display: none !important; }

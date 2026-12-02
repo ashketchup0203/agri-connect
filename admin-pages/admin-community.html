@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/admin.css">
+    <title>Community | Agri Connect</title>
+</head>
+<body class="admin-body">
+
+    <header class="admin-nav">
+        <div class="logo">
+            <a href="../index.html"><img src="../img/png_ver/logo2.png" alt="Agri Connect" style="max-width: 140px;"></a>
+        </div>
+        <div class="title">ADMINISTRATION</div>
+        <div class="admin-user">
+            <span id="admin-name"></span>
+            <a href="../index.html" class="back-link-admin">Back to marketplace &rarr;</a>
+            <button type="button" class="admin-signout" id="admin-signout">Sign out</button>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <p class="sidebar-label">Operations Workspace</p>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="admin.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-farmer-verification.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        Farmer verification
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-listings.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        Listings
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-orders.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Orders
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-disputes.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        Disputes
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-community.html" class="active">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        Community
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-reports.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Reports
+                    </a>
+                </li>
+                <li>
+                    <a href="admin-settings.html">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer-card">
+                <h4>🛡️ A trusted marketplace</h4>
+                <p>Keep every transaction safe, fair and local.</p>
+            </div>
+        </aside>
+
+        <main class="admin-content" data-admin-page="community">
+            <div class="admin-header">
+                <div>
+                    <p class="header-subtitle">ADMIN / COMMUNITY</p>
+                    <h1>Keep conversations respectful.</h1>
+                    <p class="header-desc">Review reported chat messages, remove ones that break the rules, and warn, suspend or ban accounts.</p>
+                </div>
+            </div>
+
+            <p class="admin-message" id="admin-message" role="status" hidden></p>
+
+            <div class="metrics-grid metrics-four">
+                <div class="metric-card"><p class="metric-title">Messages to review</p><h2 class="metric-value" id="m-open">–</h2><p class="metric-sub">Reported by people or flagged automatically</p></div>
+                <div class="metric-card"><p class="metric-title">Messages removed</p><h2 class="metric-value" id="m-removed">–</h2><p class="metric-sub">Hidden from both people in the chat</p></div>
+                <div class="metric-card"><p class="metric-title">Suspended accounts</p><h2 class="metric-value" id="m-suspended">–</h2><p class="metric-sub">Can sign in again when the time is up</p></div>
+                <div class="metric-card"><p class="metric-title">Banned accounts</p><h2 class="metric-value" id="m-banned">–</h2><p class="metric-sub">Until an admin reinstates them</p></div>
+            </div>
+
+            <!-- REPORTED MESSAGES -->
+            <div class="data-section" id="reports-section">
+                <div class="section-header">
+                    <h3>Reported messages</h3>
+                    <div>
+                        <button class="tab-btn active" data-reports="Open">To review</button>
+                        <button class="tab-btn" data-reports="Removed">Removed</button>
+                        <button class="tab-btn" data-reports="Dismissed">Dismissed</button>
+                    </div>
+                </div>
+                <table>
+                    <thead><tr><th>MESSAGE</th><th>SENT BY</th><th>REPORT</th><th>REPORTED</th><th>ACTION</th></tr></thead>
+                    <tbody id="report-rows"><tr><td colspan="5">Loading…</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="panel-box peach" id="review" hidden style="margin-top: 20px;">
+                <p class="panel-subtitle" id="r-label"></p>
+                <h3 id="r-title">Conversation</h3>
+                <div class="chat-review" id="r-thread"></div>
+                <div class="panel-actions" id="r-message-actions"></div>
+                <h3 style="margin-top: 22px;" id="r-account-title">Action on the sender's account</h3>
+                <div id="r-account"></div>
+            </div>
+
+            <!-- ACCOUNTS -->
+            <div class="data-section" style="margin-top: 25px;" id="accounts">
+                <div class="section-header">
+                    <h3>Accounts</h3>
+                    <div>
+                        <button class="tab-btn active" data-accounts="">All</button>
+                        <button class="tab-btn" data-accounts="Suspended">Suspended</button>
+                        <button class="tab-btn" data-accounts="Banned">Banned</button>
+                    </div>
+                </div>
+                <div class="search-row">
+                    <input type="text" id="account-search" placeholder="Search by name, email, phone or farm...">
+                </div>
+                <table>
+                    <thead><tr><th>NAME / EMAIL</th><th>ACCOUNT</th><th>STATUS</th><th>REPORTED MESSAGES</th><th>ACTION</th></tr></thead>
+                    <tbody id="account-rows"><tr><td colspan="5">Loading…</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="panel-box peach" id="account-panel" hidden style="margin-top: 20px;">
+                <p class="panel-subtitle" id="a-label"></p>
+                <h3 id="a-name"></h3>
+                <p id="a-status"></p>
+                <div id="a-form"></div>
+                <h3 style="margin-top: 20px; font-size: 1rem;">History</h3>
+                <ul class="account-history" id="a-history"></ul>
+            </div>
+
+            <p class="panel-note">ℹ️ Removing a message hides it from both people in the chat. Suspended and banned people are signed out straight away and see the reason when they try to sign in. A suspended or banned farmer's listings are hidden from the marketplace until they're reinstated.</p>
+        </main>
+    </div>
+
+    <footer class="admin-footer">
+        <p>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust.</p>
+        <div>
+            <a href="../Agri Connect - Help Center.html">Help centre</a>
+            <a href="../Agri Connect - Terms of Use.html">Terms</a>
+            <a href="../Agri Connect - Privacy Policy.html">Privacy</a>
+            <a href="../converter.html">JMD J$</a>
+        </div>
+    </footer>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

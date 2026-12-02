@@ -2,7 +2,7 @@
 // FARMER HUB OVERVIEW (overview.html)
 // Fills the page from the database (/api/farmer/overview):
 // greeting, verified box, stats, recent orders, listings and the weekly sales chart.
-// Farmers can confirm new orders from the Recent orders table.
+// Farmers can confirm new orders and mark them out for delivery, delivered or collected.
 // =========================================
 const SIGN_IN_PAGE = 'Agri Connect - Sign In.html';
 
@@ -14,12 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
     const percentChange = (now, before) => Math.round(((now - before) / before) * 1000) / 10;
 
-    // ---- Header: cart count and sign out ----
-    const cartLink = $('cart-link');
-    const updateCart = () => { cartLink.textContent = `🧺 Cart (${CartStore.count()})`; };
-    updateCart();
-    document.addEventListener('cart:change', updateCart);
-    window.addEventListener('storage', updateCart);
+    // ---- Header: sign out (farmers don't have a cart) ----
 
     $('sign-out').addEventListener('click', event => {
         event.preventDefault();
@@ -130,6 +125,15 @@ document.addEventListener('DOMContentLoaded', () => {
         Cancelled: () => 'Cancelled'
     };
 
+    // The button for the farmer's next step on an order
+    function nextAction(order) {
+        if (order.status === 'Pending') return `<button type="button" data-confirm="${order.id}">Confirm →</button>`;
+        if (order.status === 'Confirmed' && !order.pickup) return `<button type="button" data-step="${order.id}" data-to="Shipped">Out for delivery →</button>`;
+        if (order.status === 'Confirmed' && order.pickup) return `<button type="button" data-step="${order.id}" data-to="Delivered">Mark collected →</button>`;
+        if (order.status === 'Shipped') return `<button type="button" data-step="${order.id}" data-to="Delivered">Mark delivered →</button>`;
+        return `<a href="orders.html#order-${order.id}">View order →</a>`;
+    }
+
     function showOrders(orders) {
         const body = $('orders-body');
         if (orders.length === 0) {
@@ -143,21 +147,24 @@ document.addEventListener('DOMContentLoaded', () => {
               <td>${money(order.total)}</td>
               <td>${escapeHtml(order.date)} · ${escapeHtml(order.place)}</td>
               <td class="status-${escapeHtml(order.status)}">${(STATUS_TEXT[order.status] || (() => order.status))(order)}</td>
-              <td class="act">${order.status === 'Pending'
-                ? `<button type="button" data-confirm="${order.id}">Confirm →</button>`
-                : '<a href="orders.html">View order →</a>'}</td>
+              <td class="act">${nextAction(order)}</td>
             </tr>`).join('');
     }
 
     // Confirm an order, then reload the numbers
     $('orders-body').addEventListener('click', event => {
-        const button = event.target.closest('button[data-confirm]');
+        const button = event.target.closest('button[data-confirm], button[data-step]');
         if (!button) return;
         button.disabled = true;
-        button.textContent = 'Confirming…';
-        fetch(`/api/farmer/orders/${button.dataset.confirm}/confirm`, { method: 'POST' })
+        button.textContent = 'Saving…';
+        const request = button.dataset.confirm
+            ? fetch(`/api/farmer/orders/${button.dataset.confirm}/confirm`, { method: 'POST' })
+            : fetch(`/api/farmer/orders/${button.dataset.step}/status`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: button.dataset.to })
+            });
+        request
             .then(res => res.json().catch(() => ({})).then(body => {
-                if (!res.ok) throw new Error(body.error || 'Could not confirm the order. Please try again.');
+                if (!res.ok) throw new Error(body.error || 'Could not update the order. Please try again.');
             }))
             .then(() => {
                 document.dispatchEvent(new CustomEvent('notifications:refresh'));
@@ -185,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="d">${money(item.price)} / ${escapeHtml(item.unit)} · ${item.quantity} ${escapeHtml(item.unit)} available</div>
                   </div>
                   <span class="pill ${item.state.replace(/\s+/g, '-')}">${escapeHtml(item.state)}</span>
-                  <a class="edit" href="my-listings.html">Edit</a>
+                  <a class="edit" href="my-listings.html?edit=${item.id}">Edit</a>
                 </div>`).join('');
         }
         $('manage-link').textContent = total > 0 ? `Manage all ${plural(total, 'listing')} →` : 'Manage your listings →';

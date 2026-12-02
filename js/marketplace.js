@@ -18,7 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const parishSelect = document.querySelector('.filters select');
     const priceRange = document.querySelector('.filters input[type="range"]');
     const priceText = priceRange ? priceRange.parentElement.querySelector('p') : null;
-    const statusBoxes = Array.from(document.querySelectorAll('.filters .filter-group input[type="checkbox"]'));
+    const favoritesOnlyBox = document.getElementById('favorites-only');
+    const favoritesLabel = document.getElementById('favorites-label');
+    const statusBoxes = Array.from(document.querySelectorAll('.filters .filter-group input[type="checkbox"]:not(#favorites-only)'));
     const verifiedOnlyBox = statusBoxes[0];
     const allFarmersBox = statusBoxes[1];
     const resetLink = document.getElementById('filter-reset');
@@ -47,12 +49,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const parish = parishSelect && parishSelect.selectedIndex > 0 ? parishSelect.value : '';
         const maxPrice = priceRange ? Number(priceRange.value) : Infinity;
         const verifiedOnly = verifiedOnlyBox ? verifiedOnlyBox.checked : false;
+        const favoritesOnly = favoritesOnlyBox ? favoritesOnlyBox.checked : false;
 
         return allProducts.filter(p => {
             if (category !== 'All' && p.categoryGroup !== category) return false;
             if (parish && p.parish !== parish) return false;
             if (p.price > maxPrice) return false;
             if (verifiedOnly && !p.verified) return false;
+            if (favoritesOnly && !CartStore.isSaved(p.id)) return false;
             if (search) {
                 const text = `${p.title} ${p.farmerFarm} ${p.category} ${p.parish} ${p.tag}`.toLowerCase();
                 if (!text.includes(search)) return false;
@@ -79,6 +83,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+    // Heart button: ♡ = not saved, ♥ = saved
+    function heartButton(product) {
+        const saved = CartStore.isSaved(product.id);
+        return `<button class="favorite-btn${saved ? ' is-saved' : ''}" data-id="${product.id}"
+            aria-pressed="${saved}" aria-label="${saved ? 'Remove from' : 'Add to'} favourites: ${escapeHtml(product.title)}"
+            title="${saved ? 'Remove from favourites' : 'Add to favourites'}">${saved ? '♥' : '♡'}</button>`;
+    }
+
+    // Count next to "Only my favourites" (only products still on the marketplace)
+    function updateFavoritesCount() {
+        if (!favoritesLabel) return;
+        const count = allProducts.filter(p => CartStore.isSaved(p.id)).length;
+        favoritesLabel.textContent = `Only my favourites (${count})`;
+    }
+
     // ==========================================
     // 2. PRODUCT CARDS
     // ==========================================
@@ -91,12 +110,14 @@ document.addEventListener("DOMContentLoaded", () => {
         const productsToShow = products.slice(startIndex, startIndex + itemsPerPage);
 
         if (products.length === 0) {
-            grid.innerHTML = '<p class="grid-message">No products match your search. Try changing the filters.</p>';
+            grid.innerHTML = favoritesOnlyBox && favoritesOnlyBox.checked && !CartStore.savedIds().length
+                ? '<p class="grid-message">You haven\'t saved any favourites yet. Untick "Only my favourites", then tap the ♡ on a product to save it.</p>'
+                : '<p class="grid-message">No products match your search. Try changing the filters.</p>';
         } else {
             grid.innerHTML = productsToShow.map(product => `
                 <a href="product.html?id=${product.id}" class="card-link">
                     <article class="product-card">
-                        <button class="favorite-btn${CartStore.isSaved(product.id) ? ' is-saved' : ''}" data-id="${product.id}" aria-label="Save ${escapeHtml(product.title)}">♥</button>
+                        ${heartButton(product)}
                         <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}">
                         <p class="tag">${escapeHtml(product.tag)}</p>
                         <h3>${escapeHtml(product.title)}</h3>
@@ -167,6 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (priceRange) {
         priceRange.addEventListener('input', () => { updatePriceText(); applyFilters(); });
     }
+    if (favoritesOnlyBox) favoritesOnlyBox.addEventListener('change', applyFilters);
 
     // "Verified farmers only" and "All farmers" work like a switch
     if (verifiedOnlyBox && allFarmersBox) {
@@ -189,6 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (priceRange) priceRange.value = priceRange.max;
             if (verifiedOnlyBox) verifiedOnlyBox.checked = true;
             if (allFarmersBox) allFarmersBox.checked = false;
+            if (favoritesOnlyBox) favoritesOnlyBox.checked = false;
             updatePriceText();
             applyFilters();
         });
@@ -201,8 +224,37 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         event.stopPropagation();
         const saved = CartStore.toggleSaved(Number(heart.dataset.id));
-        heart.classList.toggle('is-saved', saved);
+        showToast(saved ? 'Added to your favourites ♥' : 'Removed from your favourites');
     });
+
+    // Redraw hearts and the count whenever favourites change (also after they load)
+    document.addEventListener('saved:change', () => {
+        updateFavoritesCount();
+        if (favoritesOnlyBox && favoritesOnlyBox.checked) {
+            renderCards();
+        } else {
+            grid.querySelectorAll('.favorite-btn').forEach(btn => {
+                const product = allProducts.find(p => p.id === Number(btn.dataset.id));
+                if (product) btn.outerHTML = heartButton(product);
+            });
+        }
+    });
+
+    // Small message at the bottom of the screen
+    let toastTimer;
+    function showToast(text) {
+        let toast = document.querySelector('.fav-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.className = 'fav-toast';
+            toast.setAttribute('role', 'status');
+            document.body.appendChild(toast);
+        }
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
 
 
     // ==========================================
@@ -229,6 +281,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateCategoryCounts();
             updatePriceText();
             renderCards();
+            CartStore.loadSaved();   // favourites of the signed-in account
         })
         .catch(() => {
             grid.innerHTML = '<p class="grid-message">Could not load products. Make sure the server is running, then refresh the page.</p>';
