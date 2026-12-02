@@ -363,7 +363,7 @@
  
     <header class="site-header">
         <a href="index.html" class="logo">
-            <img src="agriconnectlogo2.png" alt="Agri Connect">
+            <img src="img/png_ver/logo2.png" alt="Agri Connect">
         </a>
     </header>
  
@@ -409,14 +409,14 @@
  
                 <div class="steps show" id="steps-buyer">
                     <div class="step"><span class="emoji">🔎</span><h3>Browse</h3><p>Explore fresh produce from farms in your parish and across Jamaica.</p></div>
-                    <div class="step"><span class="emoji">🧺</span><h3>Order</h3><p>Pick the amount you want and place your order. The farmer is notified right away.</p></div>
-                    <div class="step"><span class="emoji">🍲</span><h3>Enjoy</h3><p>Receive your produce, fresh from the farm, and get cooking.</p></div>
+                    <div class="step"><span class="emoji">🧺</span><h3>Order</h3><p>Pick the amount you want and pay securely by card, or choose farm pickup and pay cash. The farmer is notified right away.</p></div>
+                    <div class="step"><span class="emoji">🍲</span><h3>Enjoy</h3><p>Receive your produce, fresh from the farm, tap "I received my order" and get cooking.</p></div>
                 </div>
  
                 <div class="steps" id="steps-farmer">
                     <div class="step"><span class="emoji">✅</span><h3>Get verified</h3><p>Complete a quick identity and farm check before your first listing.</p></div>
                     <div class="step"><span class="emoji">📸</span><h3>List your produce</h3><p>Add a clear photo, the amount available and your price in JMD.</p></div>
-                    <div class="step"><span class="emoji">💰</span><h3>Sell</h3><p>Confirm orders from buyers and keep your listings up to date.</p></div>
+                    <div class="step"><span class="emoji">💰</span><h3>Sell and get paid</h3><p>Confirm and deliver orders, then request a payout to your bank through Stripe.</p></div>
                 </div>
             </section>
  
@@ -450,12 +450,24 @@
                 </details>
                 <details>
                     <summary>How do I place an order?</summary>
-                    <p>Open a listing, choose the amount you want and follow the steps to place your order. The farmer will be notified so they can confirm it.</p>
+                    <p>Open a listing, choose the amount you want and click "Add to cart". In your cart, choose home delivery or farm pickup and place your order. The farmer is notified so they can confirm it, and you can follow it on "My orders".</p>
+                </details>
+                <details>
+                    <summary>How do I pay?</summary>
+                    <p>Home delivery is paid by debit or credit card on Stripe's secure payment page, so Agri Connect never sees or stores your card details. For farm pickup you can pay by card or in cash when you collect. Your card payment is held by Agri Connect and only paid to the farmer once your order is delivered.</p>
+                </details>
+                <details>
+                    <summary>What happens after I order?</summary>
+                    <p>The farmer confirms your order, then sends it out for delivery or gets it ready for pickup. When it arrives, open "My orders" and click "I received my order" (or "I collected my order"). Finished orders move to your Order history, where you can leave a review or buy the same items again.</p>
+                </details>
+                <details>
+                    <summary>How do I save products I like?</summary>
+                    <p>Tap the ♡ on any product to add it to your favourites, then tick "Only my favourites" in the marketplace filters to see them all.</p>
                 </details>
                 <details>
                     <summary>I have a problem with an order. What should I do?</summary>
-                    <p>Contact the farmer first to sort it out. If you can't resolve it, reach out to us using the details at the bottom of this page and include your order details.</p>
-                    <div class="tip">💡 <strong>Tip:</strong> Include your order details and a photo (if relevant) so we can help you faster.</div>
+                    <p>You can message the farmer first to sort it out. If that doesn't work, open "My orders", find the order and click "Report a problem". Our team reviews every case and can give a full or partial refund, a replacement or another fix. Card refunds go straight back to your card.</p>
+                    <div class="tip">💡 <strong>Tip:</strong> Describe what went wrong clearly so we can help you faster.</div>
                 </details>
             </section>
  
@@ -472,7 +484,15 @@
                 </details>
                 <details>
                     <summary>How do I update or remove a listing?</summary>
-                    <p>Go to your listings, choose the one you want to change, and edit it or mark it as unavailable. Keep your listings up to date so buyers see accurate information.</p>
+                    <p>Open "My listings" in the Farmer hub. Click "Edit" to change the price, stock, delivery options or photo, "Pause" to hide a listing for a while, or "Delete" to remove it. Keep your listings up to date so buyers see accurate information.</p>
+                </details>
+                <details>
+                    <summary>How do I handle an order?</summary>
+                    <p>New orders appear in the Farmer hub and on your Orders page. Click "Confirm order", then "Mark as out for delivery" (or the order is ready for pickup), and finally "Mark as delivered" or "Mark as collected". The buyer can also confirm they received it.</p>
+                </details>
+                <details>
+                    <summary>How do I get paid?</summary>
+                    <p>On the Payouts page, click "Connect with Stripe" and add the bank account you want to be paid into on Stripe's secure page. Once a card order is delivered, its money shows as available and you can request a payout. Agri Connect keeps a 10% fee on card orders. Cash pickup orders are paid to you directly, with no fee.</p>
                 </details>
             </section>
  
@@ -480,19 +500,23 @@
                 <h2><span class="emoji">🔐</span>Account and password</h2>
                 <details>
                     <summary>What are the password requirements?</summary>
-                    <p>Your password must be at least 8 characters and include one uppercase letter, one special character and one number.</p>
+                    <p>Your password must be at least 8 characters and include at least one number and one special character (for example ! or @).</p>
                 </details>
                 <details>
                     <summary>I forgot my password. What now?</summary>
-                    <p>On the sign-in page, select "Forgot password?" and follow the steps to reset it using your email address.</p>
+                    <p>On the sign-in page, select "Forgot password?" and enter your email address and phone number. An Agri Connect admin will call the phone number on your account to check it's you, then give you a temporary password. Sign in with it and choose a new password straight away. We will never ask for your password.</p>
                 </details>
                 <details>
-                    <summary>Can I sign in with Google?</summary>
-                    <p>Yes. Select "Continue with Google" on the sign-in page to use your Google account instead of a password.</p>
+                    <summary>How do I change my password or notifications?</summary>
+                    <p>Open the profile menu at the top of the page and choose "Settings". There you can change your password, choose which updates show under the 🔔 bell, and download a copy of your data.</p>
+                </details>
+                <details>
+                    <summary>Someone sent me a rude message. What can I do?</summary>
+                    <p>Click "Report" under the message. Our team reviews every report and can remove the message, or warn, suspend or ban the account. The other person isn't told who reported them, and you don't have to keep chatting.</p>
                 </details>
                 <details>
                     <summary>How do I delete my account?</summary>
-                    <p>Contact us using the details below and we will help you close your account. You can read more in our <a href="Agri Connect - Privacy Policy.html">Privacy Policy</a>.</p>
+                    <p>Contact us using the details below and we will help you close your account. Orders that are still open have to be finished first. You can download a copy of your data from Settings, and read more in our <a href="Agri Connect - Privacy Policy.html">Privacy Policy</a>.</p>
                 </details>
             </section>
  
@@ -511,7 +535,8 @@
                 <span class="emoji">💌</span>
                 <h2>Still need help?</h2>
                 <p>Our team is happy to help. Send us a message and we will get back to you.</p>
-                <a href="mailto:agri-connectsupportteam@gmail.com" class="contact-btn">Email support</a>
+                <a href="mailto:support@agriconnect.jm" class="contact-btn" id="support-email">Email support</a>
+                <p class="small" id="support-address">support@agriconnect.jm</p>
                 <p class="small">Grown in Jamaica. Connected by trust. 🇯🇲</p>
             </section>
  
@@ -524,7 +549,7 @@
             <a href="Agri Connect - Help Center.html">Help centre</a>
             <a href="Agri Connect - Terms of Use.html">Terms</a>
             <a href="Agri Connect - Privacy Policy.html">Privacy</a>
-            <a href="#">JMD J$</a>
+            <a href="converter.html">JMD J$</a>
         </nav>
     </footer>
  
@@ -606,6 +631,17 @@
         top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     })();
     </script>
+    <script>
+        // Use the support email set in Admin -> Settings, so it's the same everywhere on the site
+        fetch('/api/support')
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => {
+                if (!data || !data.email) return;
+                document.getElementById('support-email').href = `mailto:${data.email}`;
+                document.getElementById('support-address').textContent = data.email;
+            })
+            .catch(() => { /* keep the default address */ });
+    </script>
 </body>
 </html>
- 
+ 

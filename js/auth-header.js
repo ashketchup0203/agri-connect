@@ -45,8 +45,32 @@ document.addEventListener('DOMContentLoaded', () => {
         if (farmerHubLink) farmerHubLink.style.display = '';
     }
 
+    // Farmers (and admins) sell or run the site; only buyer accounts can buy,
+    // so they get no cart, no "Add to cart" and no checkout.
+    function hideCart(user) {
+        document.body.classList.add('no-cart');
+        const who = user.role === 'Farmer' ? 'Farmer accounts' : 'Admin accounts';
+        const actions = document.querySelector('.cart-section .action-buttons');
+        if (actions && !document.querySelector('.no-cart-note')) {
+            actions.insertAdjacentHTML('beforebegin',
+                `<p class="no-cart-note">${who} can't buy on Agri Connect. To order, sign in with a buyer account.</p>`);
+        }
+        const checkout = document.querySelector('.checkout-page');
+        if (checkout && !document.querySelector('.no-cart-page')) {
+            checkout.insertAdjacentHTML('afterbegin', `
+                <div class="no-cart-page">
+                    <h2>${who} don't have a cart</h2>
+                    <p>Only buyer accounts can place orders. ${user.role === 'Farmer'
+                        ? 'You can manage your farm\'s orders and earnings in the Farmer hub.'
+                        : 'You can manage orders from the admin dashboard.'}</p>
+                    <a class="add-to-cart-btn" href="${user.role === 'Farmer' ? 'overview.html' : 'admin-pages/admin.html'}">${user.role === 'Farmer' ? 'Go to the Farmer hub' : 'Go to the admin dashboard'}</a>
+                </div>`);
+        }
+    }
+
     function showSignedIn(user) {
         const isFarmer = user.role === 'Farmer';
+        if (user.role !== 'Customer') hideCart(user);
         if (farmerHubLink) farmerHubLink.style.display = isFarmer ? '' : 'none';
 
         profileBtn.href = '#';
@@ -64,10 +88,12 @@ document.addEventListener('DOMContentLoaded', () => {
             ? `Farmer · ${user.farmer && user.farmer.farmName ? user.farmer.farmName : 'Farm account'}`
             : user.role === 'Admin' ? 'Admin account' : 'Buyer account';
         const links = isFarmer
-            ? '<a href="overview.html">Farmer hub</a><a href="create-listing.html">Create listing</a>'
+            ? '<a href="overview.html">Farmer hub</a><a href="create-listing.html">Create listing</a><a href="messages.html">Messages</a><a href="farmer-profile.html">My account</a><a href="settings.html">Settings</a>'
             : user.role === 'Customer'
-                ? '<a href="cart.html">My basket</a>'
-                : '';
+                ? '<a href="orders.html">My orders</a><a href="order-history.html">Order history</a><a href="messages.html">Messages</a><a href="farmer-profile.html">My account</a><a href="settings.html">Settings</a>'
+                : user.role === 'Admin'
+                    ? '<a href="admin-pages/admin.html">Admin dashboard</a><a href="settings.html">Settings</a>'
+                    : '';
 
         const menu = document.createElement('div');
         menu.className = 'header-panel profile-menu';

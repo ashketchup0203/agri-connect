@@ -125,10 +125,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 signedIn = data.signedIn;
                 items = data.items || [];
                 updateBadge();
+                showPasswordReminder(data.mustChangePassword);
                 if (!panel.hidden) renderPanel();
             })
             .catch(() => { /* server not running: bell stays quiet */ });
     }
+    // ---- Reminder after signing in with a temporary password from an admin ----
+    function showPasswordReminder(show) {
+        let bar = document.querySelector('.must-change-bar');
+        const onSettings = /settings\.html$/.test(location.pathname);
+        if (!show || onSettings) { if (bar) bar.remove(); return; }
+        if (bar) return;
+        bar = document.createElement('div');
+        bar.className = 'must-change-bar';
+        bar.style.cssText = 'background:#FFF8E1;border-bottom:1px solid #F3D98A;text-align:center;padding:10px 16px;font-size:0.9rem;color:#5D4037;';
+        bar.innerHTML = 'You signed in with a temporary password. Please choose a new one. <a href="settings.html#security" style="color:#2E7D32;font-weight:700;margin-left:6px;">Change password &rarr;</a>';
+        const header = document.querySelector('header');
+        if (header) header.insertAdjacentElement('afterend', bar);
+        else document.body.prepend(bar);
+    }
+
     load();
     setInterval(load, 60000);
     document.addEventListener('notifications:refresh', load);

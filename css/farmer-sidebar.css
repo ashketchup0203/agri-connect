@@ -1,0 +1,45 @@
+/* =========================================
+   FARMER HUB SIDEBAR (js/farmer-sidebar.js)
+   Same look as the sidebar on overview.html, for pages that are shared with buyers.
+   ========================================= */
+.fh-wrap { display: flex; align-items: stretch; width: 100%; }
+.fh-main { flex: 1; min-width: 0; }
+.fh-side {
+    width: 176px; flex-shrink: 0; background: #234232; color: #e4eadf;
+    padding: 20px 8px; display: flex; flex-direction: column; gap: 6px;
+    font-family: 'DM Sans', system-ui, sans-serif; font-size: 13px;
+}
+.fh-side .lbl { font-size: 9.5px; letter-spacing: .6px; text-transform: uppercase; padding: 0 4px; margin-bottom: 12px; color: #fff; }
+.fh-side a {
+    display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 8px;
+    font-size: 13px; color: #e4eadf; text-decoration: none; line-height: 1.3;
+}
+.fh-side a:hover { background: #2c4d3b; }
+.fh-side a.on { background: #355543; font-weight: 600; }
+.fh-side a.back-market { color: #f3d98a; border: 1px solid rgba(243, 217, 138, .35); margin-bottom: 8px; }
+.fh-side svg { width: 18px; height: 18px; flex-shrink: 0; }
+.fh-side .ver { margin-top: 14px; background: #2d4d3b; border-radius: 10px; padding: 16px 14px; font-size: 11px; line-height: 1.6; color: #d3dccd; }
+.fh-side .ver b { display: block; font-size: 13px; color: #fff; margin: 10px 0 4px; }
+.fh-side .ver.pending b { color: #f3d98a; }
+.fh-side .ver .ic { font-size: 14px; }
+/* Pages whose main area is a centred column keep their own spacing inside .fh-main */
+.has-farmer-side .fh-main > main { margin-left: auto; margin-right: auto; }
+
+@media (max-width: 900px) {
+    .fh-wrap { flex-direction: column; }
+    .fh-side { width: 100%; flex-direction: row; flex-wrap: wrap; padding: 12px; }
+    .fh-side .lbl, .fh-side .ver { display: none; }
+    .fh-side a { padding: 9px 12px; }
+    .fh-side a.back-market { margin-bottom: 0; }
+}
+
+/* Account and settings pages: make room for the sidebar */
+.has-farmer-side .profile-page { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 1500px) {
+    .has-farmer-side .profile-grid { grid-template-columns: 240px minmax(0, 1fr); }
+    .has-farmer-side .profile-right-sidebar { grid-column: 1 / -1; flex-direction: row; }
+}
+@media (max-width: 1100px) {
+    .has-farmer-side .profile-grid { grid-template-columns: minmax(0, 1fr); }
+    .has-farmer-side .profile-right-sidebar { flex-direction: column; }
+}

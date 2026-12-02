@@ -26,6 +26,22 @@ document.addEventListener("DOMContentLoaded", () => {
         if (tabs) tabs.style.display = 'none';
     }
 
+    // Links from the farmer profile pages use the product name (product.html?name=...).
+    // Look that name up in the database and reload the page with its number id.
+    const productName = new URLSearchParams(window.location.search).get('name');
+    if (productName && !(Number.isInteger(productId) && productId > 0)) {
+        fetch('/api/products')
+            .then(res => (res.ok ? res.json() : Promise.reject(new Error('Server error'))))
+            .then(products => {
+                const wanted = productName.trim().toLowerCase();
+                const match = products.find(p => String(p.title).trim().toLowerCase() === wanted);
+                if (match) window.location.replace(`product.html?id=${match.id}`);
+                else showNotFound();
+            })
+            .catch(() => showNotFound());
+        return;
+    }
+
     if (!Number.isInteger(productId) || productId <= 0) {
         showNotFound();
         return;
@@ -68,7 +84,26 @@ document.addEventListener("DOMContentLoaded", () => {
         setText('product-category', product.category);
         setText('harvest-date-text', product.harvestDate);
         setText('harvest-location-text', product.harvestLoc);
-        setText('farmer-farm-name', product.farmerFarm);
+        // Farm name links to the farm's page; "Message" opens a chat with the farmer
+        const farmName = document.getElementById('farmer-farm-name');
+        if (farmName) {
+            farmName.innerHTML = '';
+            const farmLink = document.createElement('a');
+            farmLink.href = `farmer-profile-view.html?id=${product.farmerId}`;
+            farmLink.textContent = product.farmerFarm;
+            farmLink.className = 'farm-link';
+            farmName.appendChild(farmLink);
+        }
+        const messageBtn = document.querySelector('.farmer-card .message-btn');
+        if (messageBtn && typeof AgriChat !== 'undefined') {
+            messageBtn.addEventListener('click', () => AgriChat.open({
+                farmerId: product.farmerId,
+                productId: product.id,
+                farmName: product.farmerFarm,
+                farmerName: product.farmerName.split(' · ')[0],
+                initials: product.farmerInitials
+            }));
+        }
         setText('farmer-name', product.farmerName);
         setText('farmer-initials', product.farmerInitials);
         setText('from-the-farm-desc', product.farmDesc);
@@ -117,6 +152,9 @@ document.addEventListener("DOMContentLoaded", () => {
             };
             showSaved(CartStore.isSaved(product.id));
             saveBtn.addEventListener('click', () => showSaved(CartStore.toggleSaved(product.id)));
+            // Favourites are saved to the account: show the right state once they load
+            document.addEventListener('saved:change', () => showSaved(CartStore.isSaved(product.id)));
+            CartStore.loadSaved();
         }
     }
 

@@ -19,8 +19,8 @@
         </div>
         <nav>
             <a href="index.html">Marketplace</a>
-            <a href="#">My orders</a>
-            <a href="#">Farmer hub</a>
+            <a href="orders.html">My orders</a>
+            <a href="overview.html">Farmer hub</a>
         </nav>
         <div class="header-icons">
             <a href="cart.html" class="icon-btn" style="color: var(--camel);">
@@ -152,21 +152,16 @@
                     <h2>Payment method</h2>
                     <div class="delivery-options payment-options">
                         <label class="radio-label">
-                            <input type="radio" name="payment" value="Debit card">
-                            <span>💳 Debit card</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="payment" value="Credit card">
-                            <span>💳 Credit card</span>
+                            <input type="radio" name="payment" value="Card">
+                            <span>💳 Debit or credit card</span>
                         </label>
                         <label class="radio-label">
                             <input type="radio" name="payment" value="Cash">
-                            <span>💵 Cash</span>
+                            <span>💵 Cash at pickup</span>
                         </label>
                     </div>
-                    <!-- Filled in by js/checkout.js: card for home delivery, cash for farm pickup -->
+                    <!-- Filled in by js/checkout.js: card for home delivery; card or cash for farm pickup -->
                     <p class="payment-note" id="payment-note"></p>
-                    <p class="test-mode-note">Demo version: no payment is taken yet. Your order is saved and the farmer can confirm it.</p>
                 </div>
 
             </div>
@@ -196,7 +191,8 @@
                         <span id="summary-total">J$0</span>
                     </div>
 
-                    <p class="terms-text">By placing your order, you agree to our purchase terms. Payment is protected until your order is confirmed.</p>
+                    <p class="terms-text">By placing your order, you agree to our purchase terms. Card payments are held by Agri Connect and only paid to the farmer once your order is delivered.</p>
+                    <p class="checkout-notice" id="checkout-notice" role="status" hidden></p>
 
                     <p id="checkout-error" class="checkout-error" role="alert" hidden></p>
                     <button class="place-order-btn" id="place-order">
@@ -262,7 +258,7 @@
                     <a href="Agri Connect - Help Center.html">Help centre</a>
                     <a href="Agri Connect - Terms of Use.html">Terms</a>
                     <a href="Agri Connect - Privacy Policy.html">Privacy</a>
-                    <a href="#">JMD J$</a>
+                    <a href="converter.html">JMD J$</a>
                 </div>
             </div>
         </div>
@@ -283,4 +279,4 @@
     <script src="js/auth-header.js"></script>
     <script src="js/notifications.js"></script>
 </body>
-</html>
+</html>

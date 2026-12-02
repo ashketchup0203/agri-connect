@@ -1,0 +1,73 @@
+/* =========================================
+   MY ORDERS (orders.html)
+   ========================================= */
+.orders-page { display: block; max-width: 1000px; margin: 0 auto 60px; padding: 0 20px; }
+
+.orders-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+.orders-filter {
+    padding: 8px 18px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.15);
+    background: transparent; font-family: inherit; font-weight: 600; color: #555; cursor: pointer;
+}
+.orders-filter.active { background: var(--dark-spruce, #1f3d2e); border-color: var(--dark-spruce, #1f3d2e); color: #fff; }
+
+.orders-empty { text-align: center; color: #666; padding: 40px 0; }
+.orders-empty a { color: var(--dark-spruce, #1f3d2e); font-weight: 600; }
+
+.order-card {
+    background: var(--card-bg, #FAD6A5); border-radius: 12px; padding: 22px 25px; margin-bottom: 20px;
+}
+.order-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; flex-wrap: wrap; }
+.order-card-head h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.order-meta { font-size: 0.85rem; color: #666; }
+.order-status {
+    font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+    background: #E0F2F1; color: #00695C;
+}
+.order-status.waiting { background: #FFF3E0; color: #E65100; }
+.order-status.cancelled { background: #FFEBEE; color: #C62828; }
+
+.order-lines { margin: 15px 0 10px; border-top: 1px solid rgba(0,0,0,0.08); }
+.order-line { display: flex; justify-content: space-between; gap: 15px; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,0.08); font-size: 0.9rem; }
+.order-line a { color: inherit; }
+.order-line.total { font-weight: 700; border-bottom: none; }
+.order-delivery { font-size: 0.85rem; color: #555; margin: 6px 0 0; }
+
+.order-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.order-btn {
+    padding: 9px 18px; border-radius: 6px; font-family: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    border: 1px solid var(--dark-spruce, #1f3d2e); background: #fff; color: var(--dark-spruce, #1f3d2e); text-decoration: none;
+}
+.order-btn.primary { background: var(--dark-spruce, #1f3d2e); color: #fff; }
+.order-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Report a problem / case */
+.problem-box { background: rgba(255,255,255,0.55); border-radius: 10px; padding: 18px 20px; margin-top: 15px; }
+.problem-box h3 { font-size: 1rem; margin: 0 0 6px; }
+.problem-box p { font-size: 0.85rem; color: #555; margin: 0 0 10px; line-height: 1.5; }
+.problem-box label { display: block; font-size: 0.8rem; font-weight: 600; margin: 10px 0 5px; }
+.problem-box select, .problem-box textarea {
+    width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px;
+    font-family: inherit; font-size: 0.9rem; background: #fff;
+}
+.problem-box textarea { min-height: 80px; resize: vertical; }
+.problem-box .invalid { border-color: #C62828; }
+.case-status { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #FFF3E0; color: #E65100; margin-left: 6px; }
+.case-status.resolved { background: #E0F2F1; color: #00695C; }
+.case-history { list-style: none; padding: 0; margin: 10px 0; font-size: 0.85rem; }
+.case-history li { padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.07); line-height: 1.45; }
+.case-history li:last-child { border-bottom: none; }
+.case-history strong { color: var(--dark-spruce, #1f3d2e); }
+.case-history .when { color: #888; font-size: 0.75rem; margin-left: 6px; }
+.case-ask { background: #FFF3E0; color: #8a3b00; border-radius: 6px; padding: 10px 12px; font-size: 0.85rem; margin: 10px 0; }
+.form-message { font-size: 0.85rem; margin: 8px 0 0; color: #C62828; }
+.form-message.ok { color: #00695C; }
+[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+    .order-card { padding: 18px; }
+    .order-line { font-size: 0.85rem; }
+}
+.order-unpaid { background: #fff3cd; border-left: 4px solid #d9a400; border-radius: 6px; padding: 10px 12px; font-size: 0.88rem; color: #5d4600; margin: 8px 0; }
+.orders-history-link { margin-left: auto; align-self: center; color: var(--dark-spruce, #1f3d2e); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+.orders-history-link:hover { text-decoration: underline; }
+.order-line.fee { color: #8a5a2b; font-size: 0.9rem; }

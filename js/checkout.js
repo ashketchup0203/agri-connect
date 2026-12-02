@@ -2,8 +2,9 @@
 // CART / CHECKOUT PAGE (cart.html)
 // Shows what's in the cart, then saves the order to the database
 // when "Place order" is clicked.
-// Card details are never entered on this site: payment will happen on
-// Stripe's secure page (not connected yet, so no payment is taken in this demo).
+// Card payments: the buyer is sent to Stripe's secure payment page (test mode),
+// so card details are never entered on this site. The cart is only emptied
+// once the payment goes through (see payment-complete.html).
 // =========================================
 document.addEventListener('DOMContentLoaded', () => {
     const SIGN_IN_PAGE = 'Agri Connect - Sign In.html';
@@ -167,10 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // ==========================================
-    // PAYMENT: debit or credit card for home delivery, cash for farm pickup
+    // PAYMENT: card for home delivery; card or cash for farm pickup
     // ==========================================
     const paymentRadios = Array.from(document.querySelectorAll('input[name="payment"]'));
-    const CARD_METHODS = ['Debit card', 'Credit card'];
 
     function paymentMethod() {
         const checked = paymentRadios.find(radio => radio.checked && !radio.disabled);
@@ -180,18 +180,20 @@ document.addEventListener('DOMContentLoaded', () => {
     function updatePaymentChoice() {
         const isDelivery = deliveryMethod() === 'Delivery';
         paymentRadios.forEach(radio => {
-            const allowed = isDelivery ? CARD_METHODS.includes(radio.value) : radio.value === 'Cash';
+            const allowed = isDelivery ? radio.value === 'Card' : true;
             radio.disabled = !allowed;
             if (!allowed) radio.checked = false;
             radio.closest('.radio-label').classList.toggle('disabled', !allowed);
         });
-        // Pickup only has one choice, so pick it for them
-        if (!isDelivery) paymentRadios.find(radio => radio.value === 'Cash').checked = true;
+        // Home delivery only has one choice, so pick it for them
+        if (isDelivery) paymentRadios.find(radio => radio.value === 'Card').checked = true;
         paymentRadios.forEach(radio => radio.closest('.radio-label').classList.toggle('active', radio.checked));
 
-        field('payment-note').innerHTML = isDelivery
-            ? 'Home delivery is paid by card. After you place your order, you\'ll pay on <strong>Stripe\'s secure payment page</strong>. Agri Connect never sees or stores your card details.'
-            : 'Farm pickup is paid in <strong>cash</strong> when you collect your order from the farmer.';
+        const card = paymentMethod() === 'Card';
+        field('payment-note').innerHTML = card || !paymentMethod()
+            ? `${isDelivery ? 'Home delivery is paid by card. ' : ''}After you click the button, you'll pay on <strong>Stripe's secure payment page</strong>. Agri Connect never sees or stores your card details.`
+            : 'You\'ll pay the farmer in <strong>cash</strong> when you collect your order.';
+        updateSummary();
         updateSteps();
     }
 
@@ -223,7 +225,8 @@ document.addEventListener('DOMContentLoaded', () => {
             : 'Farm pickup';
         field('summary-delivery').textContent = formatPrice(fee);
         field('summary-total').textContent = formatPrice(total);
-        placeOrderText.textContent = count ? `Place order · ${formatPrice(total)}` : 'Your basket is empty';
+        placeOrderText.textContent = !count ? 'Your basket is empty'
+            : paymentMethod() === 'Card' ? `Pay ${formatPrice(total)} by card` : `Place order · ${formatPrice(total)}`;
         placeOrderBtn.disabled = count === 0;
         updateSteps();
     }
@@ -258,6 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // A step gets a tick when it is really complete.
     // ==========================================
     let orderPlaced = false;
+    let leavingForStripe = false;
 
     function setStep(id, state, number) {
         const step = field(id);
@@ -319,8 +323,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        const payingByCard = paymentMethod() === 'Card';
         placeOrderBtn.disabled = true;
-        placeOrderText.textContent = 'Placing order…';
+        placeOrderText.textContent = payingByCard ? 'Opening secure payment…' : 'Placing order…';
 
         try {
             const res = await fetch('/api/orders', {
@@ -350,10 +355,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Done: empty the cart and show the confirmation
+            // Card: go to Stripe's payment page. The cart is emptied after paying.
+            if (data.checkoutUrl) {
+                leavingForStripe = true;
+                placeOrderText.textContent = 'Opening secure payment…';
+                window.location.href = data.checkoutUrl;
+                return;
+            }
+
+            // Cash: done. Empty the cart and show the confirmation
             CartStore.clear();
             orderPlaced = true;
-            field('order-title').textContent = `Order #${data.orderId} placed!`;
+            field('order-title').textContent = `Order ${data.number || `AC-${1000 + Number(data.orderId)}`} placed!`;
             field('order-message').textContent =
                 `Total ${formatPrice(data.total)}. Your farmer will confirm within 24 hours.`;
             field('order-modal').hidden = false;
@@ -361,8 +374,39 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (err) {
             showError('Could not reach the server. Check that it is running, then try again.');
             updateSummary();
+        } finally {
+            if (!orderPlaced && !leavingForStripe) {
+                placeOrderBtn.disabled = false;
+                updatePaymentChoice();
+            }
         }
     });
+
+    // ==========================================
+    // BACK FROM STRIPE WITHOUT PAYING (cart.html?payment=cancelled&order=12)
+    // The unpaid order is removed and its stock put back; the cart is still here.
+    // ==========================================
+    function showNotice(text) {
+        const box = field('checkout-notice');
+        box.textContent = text;
+        box.hidden = false;
+    }
+    const params = new URLSearchParams(location.search);
+    if (params.get('payment') === 'cancelled' && params.get('order')) {
+        history.replaceState(null, '', 'cart.html');
+        fetch(`/api/orders/${encodeURIComponent(params.get('order'))}/cancel-payment`, { method: 'POST' })
+            .then(res => res.json().catch(() => ({})))
+            .then(out => {
+                if (out.paid) {
+                    CartStore.clear();
+                    window.location.href = 'orders.html';
+                    return;
+                }
+                showNotice('Payment cancelled. Nothing was charged, and your basket is still here.');
+                loadProducts().catch(() => {});
+            })
+            .catch(() => showNotice('Payment cancelled. Nothing was charged.'));
+    }
 
 
     // ==========================================

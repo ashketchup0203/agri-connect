@@ -281,6 +281,254 @@ async function main() {
     )`);
   console.log('  + Review table ready');
 
+  // ---------------------------------------------------------
+  console.log('\n9. Admin accounts and access levels');
+  // Every Admin user needs a row in the Admin table (it holds their access level)
+  const [added] = await db.query(
+    `INSERT INTO Admin (User_id, Access_level)
+     SELECT u.User_id, 'Full' FROM \`User\` u
+     WHERE u.Role = 'Admin' AND NOT EXISTS (SELECT 1 FROM Admin a WHERE a.User_id = u.User_id)`);
+  console.log(added.affectedRows ? `  + gave ${added.affectedRows} admin(s) Full access` : '  - every admin already has an access level');
+  // Old or empty access levels become Full, so nobody is locked out
+  await db.query("UPDATE Admin SET Access_level = 'Full' WHERE Access_level IS NULL OR Access_level NOT IN ('Full', 'Operations', 'Support')");
+
+  // ---------------------------------------------------------
+  console.log('\n10. Disputes (buyers report a problem with an order; admins resolve it)');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Dispute (
+      Dispute_id      INT AUTO_INCREMENT PRIMARY KEY,
+      Order_id        INT NOT NULL,
+      Customer_id     INT NOT NULL,
+      Reason          VARCHAR(60) NOT NULL,
+      Description     VARCHAR(1000) NOT NULL,
+      Status          ENUM('Open','Awaiting response','Resolved') NOT NULL DEFAULT 'Open',
+      Outcome         ENUM('Full refund','Partial refund','Replacement','No refund') NULL,
+      Refund_amount   DECIMAL(10,2) NULL,
+      Resolution_note VARCHAR(1000) NULL,
+      Created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
+      Resolved_at     DATETIME NULL,
+      Resolved_by     INT NULL,
+      FOREIGN KEY (Order_id)    REFERENCES \`Order\`(Order_id) ON DELETE CASCADE,
+      FOREIGN KEY (Customer_id) REFERENCES Customer(Customer_id) ON DELETE CASCADE,
+      FOREIGN KEY (Resolved_by) REFERENCES Admin(Admin_id) ON DELETE SET NULL
+    )`);
+  console.log('  + Dispute table ready');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Dispute_Event (
+      Event_id   INT AUTO_INCREMENT PRIMARY KEY,
+      Dispute_id INT NOT NULL,
+      Actor      VARCHAR(20) NOT NULL,          -- Buyer, Farmer or Admin
+      Actor_name VARCHAR(100) NULL,
+      Note       VARCHAR(1000) NOT NULL,
+      Created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (Dispute_id) REFERENCES Dispute(Dispute_id) ON DELETE CASCADE
+    )`);
+  console.log('  + Dispute_Event table ready (the case history)');
+
+  // ---------------------------------------------------------
+  console.log('\n11. Marketplace settings (admin Settings page)');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Platform_Setting (
+      Setting_key   VARCHAR(50) PRIMARY KEY,
+      Setting_value VARCHAR(255) NOT NULL,
+      Updated_at    DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      Updated_by    INT NULL,
+      FOREIGN KEY (Updated_by) REFERENCES Admin(Admin_id) ON DELETE SET NULL
+    )`);
+  const defaults = [
+    ['require_farmer_verification', 'true'],   // farmers need RADA verification before publishing
+    ['review_new_listings', 'true'],           // new listings wait for an admin before going live
+    ['maintenance_mode', 'false'],             // pauses new orders
+    ['support_email', 'support@agriconnect.jm']
+  ];
+  for (const [key, value] of defaults) {
+    await db.query('INSERT IGNORE INTO Platform_Setting (Setting_key, Setting_value) VALUES (?, ?)', [key, value]);
+  }
+  console.log('  + Platform_Setting table ready, with default settings');
+
+  // ---------------------------------------------------------
+  console.log('\n12. Report downloads');
+  // The Reports table is in the original design; this adds what the Reports page records
+  await addColumn('Reports', 'Row_count', 'INT NULL');
+
+  // ---------------------------------------------------------
+  console.log('\n13. Farm profile details (public farm page)');
+  await addColumn('Farmer', 'Farm_location', 'VARCHAR(100) NULL');   // town or district, e.g. "New Forest"
+  await addColumn('Farmer', 'Farm_bio', 'VARCHAR(1000) NULL');       // "About the farm"
+  await addColumn('Farmer', 'Farm_photo', 'VARCHAR(255) NULL');      // cover photo for the farm page
+
+  // ---------------------------------------------------------
+  console.log('\n14. Messages between buyers and farmers');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Conversation (
+      Conversation_id INT AUTO_INCREMENT PRIMARY KEY,
+      Customer_id     INT NOT NULL,
+      Farmer_id       INT NOT NULL,
+      Product_id      INT NULL,                     -- the product the buyer first asked about
+      Created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
+      Last_message_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE KEY one_chat_per_pair (Customer_id, Farmer_id),
+      FOREIGN KEY (Customer_id) REFERENCES Customer(Customer_id) ON DELETE CASCADE,
+      FOREIGN KEY (Farmer_id)   REFERENCES Farmer(Farmer_id) ON DELETE CASCADE,
+      FOREIGN KEY (Product_id)  REFERENCES Product(Product_id) ON DELETE SET NULL
+    )`);
+  console.log('  + Conversation table ready');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Message (
+      Message_id      INT AUTO_INCREMENT PRIMARY KEY,
+      Conversation_id INT NOT NULL,
+      Sender_role     ENUM('Buyer','Farmer') NOT NULL,
+      Body            VARCHAR(2000) NOT NULL,
+      Created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
+      Read_at         DATETIME NULL,                 -- when the other person saw it
+      FOREIGN KEY (Conversation_id) REFERENCES Conversation(Conversation_id) ON DELETE CASCADE
+    )`);
+  console.log('  + Message table ready');
+
+  // ---------------------------------------------------------
+  console.log('\n15. Forgot password (admins set a temporary password)');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Password_Reset_Request (
+      Request_id    INT AUTO_INCREMENT PRIMARY KEY,
+      User_id       INT NOT NULL,
+      Phone_given   VARCHAR(20) NULL,           -- the phone number typed on the form, to compare with the account
+      Status        ENUM('Pending','Completed','Dismissed') NOT NULL DEFAULT 'Pending',
+      Created_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
+      Handled_at    DATETIME NULL,
+      Handled_by    INT NULL,
+      FOREIGN KEY (User_id)    REFERENCES \`User\`(User_id) ON DELETE CASCADE,
+      FOREIGN KEY (Handled_by) REFERENCES Admin(Admin_id) ON DELETE SET NULL
+    )`);
+  console.log('  + Password_Reset_Request table ready');
+  // After signing in with a temporary password, the person must choose a new one
+  await addColumn('User', 'Must_change_password', 'TINYINT(1) NOT NULL DEFAULT 0');
+
+  // ---------------------------------------------------------
+  console.log('\n16. Farmer payouts');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Payout_Method (
+      Farmer_id      INT PRIMARY KEY,
+      Bank_name      VARCHAR(60) NOT NULL,
+      Account_holder VARCHAR(100) NOT NULL,
+      Account_last4  CHAR(4) NOT NULL,            -- only the last 4 digits are stored on the site
+      Schedule       ENUM('Weekly','Every two weeks','Monthly') NOT NULL DEFAULT 'Weekly',
+      Updated_at     DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      FOREIGN KEY (Farmer_id) REFERENCES Farmer(Farmer_id) ON DELETE CASCADE
+    )`);
+  console.log('  + Payout_Method table ready');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Payout (
+      Payout_id    INT AUTO_INCREMENT PRIMARY KEY,
+      Farmer_id    INT NOT NULL,
+      Amount       DECIMAL(10,2) NOT NULL,
+      Status       ENUM('Requested','Paid','Cancelled') NOT NULL DEFAULT 'Requested',
+      Requested_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      Paid_at      DATETIME NULL,
+      Paid_by      INT NULL,
+      FOREIGN KEY (Farmer_id) REFERENCES Farmer(Farmer_id) ON DELETE CASCADE,
+      FOREIGN KEY (Paid_by)   REFERENCES Admin(Admin_id) ON DELETE SET NULL
+    )`);
+  console.log('  + Payout table ready');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Payout_Item (
+      Payout_id INT NOT NULL,
+      Order_id  INT NOT NULL,
+      Amount    DECIMAL(10,2) NOT NULL,            -- the farmer's earnings from this order
+      PRIMARY KEY (Payout_id, Order_id),
+      FOREIGN KEY (Payout_id) REFERENCES Payout(Payout_id) ON DELETE CASCADE,
+      FOREIGN KEY (Order_id)  REFERENCES \`Order\`(Order_id) ON DELETE CASCADE
+    )`);
+  console.log('  + Payout_Item table ready (which orders each payout covers)');
+
+  // ---------------------------------------------------------
+  console.log('\n17. Personal settings (settings.html)');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS User_Setting (
+      User_id         INT PRIMARY KEY,
+      Notify_orders   TINYINT(1) NOT NULL DEFAULT 1,   -- bell: order updates
+      Notify_messages TINYINT(1) NOT NULL DEFAULT 1,   -- bell: new chat messages
+      Notify_cases    TINYINT(1) NOT NULL DEFAULT 1,   -- bell: reported problems (disputes)
+      Notify_listings TINYINT(1) NOT NULL DEFAULT 1,   -- bell: listing reviews and verification (farmers)
+      Show_farm_page  TINYINT(1) NOT NULL DEFAULT 1,   -- farmers: public farm page visible
+      Updated_at      DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      FOREIGN KEY (User_id) REFERENCES \`User\`(User_id) ON DELETE CASCADE
+    )`);
+  console.log('  + User_Setting table ready');
+
+  // ---------------------------------------------------------
+  console.log('\n18. Favourite products (the heart button on the marketplace)');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Favorite (
+      User_id    INT NOT NULL,
+      Product_id INT NOT NULL,
+      Created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (User_id, Product_id),
+      FOREIGN KEY (User_id)    REFERENCES \`User\`(User_id)       ON DELETE CASCADE,
+      FOREIGN KEY (Product_id) REFERENCES Product(Product_id)     ON DELETE CASCADE
+    )`);
+  console.log('  + Favorite table ready');
+
+  // ---------------------------------------------------------
+  console.log('\n19. Card payments with Stripe (test mode)');
+  // An order paid by card waits as "Awaiting payment" until Stripe confirms the payment.
+  // Farmers never see an order until it's paid.
+  await db.query(`ALTER TABLE \`Order\` MODIFY Status
+    ENUM('Awaiting payment','Pending','Confirmed','Shipped','Delivered','Cancelled') DEFAULT 'Pending'`);
+  console.log('  + Order.Status can be "Awaiting payment"');
+  await db.query(`ALTER TABLE Payment MODIFY Payment_status
+    ENUM('Pending','Completed','Failed','Refunded','Partly refunded') DEFAULT 'Pending'`);
+  console.log('  + Payment.Payment_status can be "Partly refunded"');
+  await addColumn('Payment', 'Stripe_session_id', 'VARCHAR(255) NULL');            // the Stripe Checkout page for this order
+  await addColumn('Payment', 'Refunded_amount', 'DECIMAL(10,2) NOT NULL DEFAULT 0'); // money sent back to the card so far
+  await addColumn('Payment', 'Paid_at', 'DATETIME NULL');
+  // Older orders said "Debit card" / "Credit card"; Stripe takes both, so they're now just "Card"
+  await db.query("UPDATE Payment SET Payment_method = 'Card' WHERE Payment_method IN ('Debit card', 'Credit card')");
+
+  // ---------------------------------------------------------
+  console.log('\n20. My listings page and Stripe payouts to farmers');
+  // Paused = the farmer hid it for now. Removed = the farmer deleted it, but it has orders, so it's kept for records.
+  await db.query(`ALTER TABLE Product MODIFY Status
+    ENUM('Pending','Approved','Rejected','Paused','Removed') NOT NULL DEFAULT 'Pending'`);
+  console.log('  + Product.Status can be "Paused" or "Removed"');
+  await addColumn('Product', 'Updated_at', 'DATETIME NULL');
+  await addColumn('Farmer', 'Stripe_account_id', 'VARCHAR(255) NULL');   // the farmer's Stripe (Connect) account for payouts
+  await addColumn('Payout', 'Stripe_transfers', 'TEXT NULL');            // Stripe transfer ids, one per order
+  await addColumn('Payout', 'Note', 'VARCHAR(255) NULL');
+
+  // ---------------------------------------------------------
+  console.log('\n21. Community safety: reported messages, suspensions and bans');
+  await addColumn('User', 'Account_status', "ENUM('Active','Suspended','Banned') NOT NULL DEFAULT 'Active'");
+  await addColumn('User', 'Suspended_until', 'DATETIME NULL');     // only for timed suspensions
+  await addColumn('User', 'Restriction_reason', 'VARCHAR(500) NULL');
+  await addColumn('Message', 'Removed_at', 'DATETIME NULL');        // hidden by an admin
+  await addColumn('Message', 'Removed_by', 'INT NULL');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Message_Report (
+      Report_id        INT AUTO_INCREMENT PRIMARY KEY,
+      Message_id       INT NOT NULL,
+      Reporter_user_id INT NULL,                       -- NULL = flagged by the automatic word filter
+      Reason           VARCHAR(100) NOT NULL,
+      Note             VARCHAR(500) NULL,
+      Status           ENUM('Open','Removed','Dismissed') NOT NULL DEFAULT 'Open',
+      Created_at       DATETIME DEFAULT CURRENT_TIMESTAMP,
+      Handled_by       INT NULL,
+      Handled_at       DATETIME NULL,
+      FOREIGN KEY (Message_id) REFERENCES Message(Message_id) ON DELETE CASCADE
+    )`);
+  console.log('  + Message_Report table ready');
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS Account_Action (
+      Action_id  INT AUTO_INCREMENT PRIMARY KEY,
+      User_id    INT NOT NULL,
+      Action     ENUM('Suspended','Banned','Reinstated','Warned') NOT NULL,
+      Until      DATETIME NULL,
+      Reason     VARCHAR(500) NULL,
+      Admin_id   INT NULL,
+      Created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (User_id) REFERENCES \`User\`(User_id) ON DELETE CASCADE
+    )`);
+  console.log('  + Account_Action table ready (history of suspensions and bans)');
+
   console.log('\nDatabase update finished.\n');
 }
 

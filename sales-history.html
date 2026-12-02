@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales History | Agri Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header-menus.css">
+    <link rel="stylesheet" href="css/order-pages.css">
+    <link rel="stylesheet" href="css/farmer-sidebar.css">
+</head>
+<body>
+
+    <!-- HEADER / NAV BAR (name, cart, bell and menu filled in by js/auth-header.js and js/notifications.js) -->
+    <header class="topbar">
+        <a class="logo" href="index.html"><img src="img/png_ver/logo2.png" alt="Agri Connect"></a>
+
+        <nav class="links">
+            <a href="index.html">Marketplace</a>
+            <a href="orders.html">My orders</a>
+            <a href="overview.html" class="active">Farmer hub</a>
+        </nav>
+
+        <div class="right">
+            <a href="cart.html" class="cart">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 9H5z"/><path d="M8 10l3-6M16 10l-3-6"/></svg>
+                <span>Cart (0)</span>
+            </a>
+            <a href="#" class="bell" id="bell" title="Notifications" aria-label="Notifications">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>
+            </a>
+            <a href="#" class="account profile-btn">
+                <div class="avatar avatar-small"></div>
+                <span class="name">Sign in</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <p class="eyebrow">Farmer hub</p>
+        <h1 class="serif">Sales history</h1>
+        <p class="subtitle">All the produce you've sold and the orders you've completed.</p>
+
+        <!-- SUMMARY -->
+        <section class="summary">
+            <div class="stat"><div class="label">Completed orders</div><div class="value" id="statOrders">0</div></div>
+            <div class="stat"><div class="label">Total earned (JMD)</div><div class="value" id="statEarned">J$0</div></div>
+            <div class="stat"><div class="label">Best seller</div><div class="value" id="statTop">-</div></div>
+        </section>
+
+        <!-- SEARCH / SORT -->
+        <section class="toolbar">
+            <input type="text" id="search" placeholder="Search by produce, buyer or order number...">
+            <select id="sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="highest">Highest sale</option>
+            </select>
+        </section>
+
+        <!-- ORDER LIST (filled in by the script below) -->
+        <p class="page-error" id="page-error" hidden></p>
+        <section id="orders"><div class="empty">Loading…</div></section>
+    </main>
+
+    <footer>&copy; 2026 Agri Connect &middot; Grown in Jamaica. Connected by trust. &nbsp;<a href="Agri Connect - Help Center.html">Help centre</a> <a href="Agri Connect - Terms of Use.html">Terms</a> <a href="Agri Connect - Privacy Policy.html">Privacy</a> <a href="converter.html">JMD J$</a></footer>
+
+    <script src="js/cart-store.js"></script>
+    <script src="js/sales-history.js"></script>
+    <script src="js/auth-header.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/farmer-sidebar.js"></script>
+</body>
+</html>
